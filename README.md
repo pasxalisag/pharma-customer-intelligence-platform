@@ -8,14 +8,18 @@
 ## Project Overview
 
 An end-to-end customer intelligence platform designed for a simulated
-dietary supplements distribution company.
+B2B dietary supplements distribution company operating across Greece.
 
 The project combines data engineering, business analytics, machine
 learning, and business intelligence to support commercial decision-making,
-customer retention, and sales planning.
+customer retention, profitability analysis, and sales planning.
 
 The business assumptions are informed by practical experience in
 pharmaceutical and dietary supplements sales.
+
+> **Development status:** The business simulation configuration has been
+> implemented. Synthetic data generation, database integration, machine
+> learning models, and dashboards are planned for subsequent stages.
 
 ## Business Objectives
 
@@ -24,67 +28,139 @@ pharmaceutical and dietary supplements sales.
 - Forecast future sales and product demand.
 - Estimate Customer Lifetime Value (CLV).
 - Analyze customer profitability and sales concentration.
+- Identify cross-selling and premium product opportunities.
+- Evaluate commercial performance across sales channels and territories.
 - Support commercial decisions through interactive dashboards.
 
 ## Dataset Design
 
-The project uses synthetic transactional data designed to reflect
-realistic B2B commercial activity.
+The project uses a synthetic transactional data simulation designed
+to reflect realistic B2B commercial activity.
 
-| Parameter | Target |
+| Parameter | Simulation Target |
 |---|---:|
 | Simulation period | 2023–2025 |
-| Customers | 1,500 |
+| Active customers by the end of 2025 | 1,500 |
 | Products | 200 |
 | Product categories | 12 |
+| Standard products | 184 |
+| Premium products | 16 |
 | Sales representatives | 15 |
+| Area Sales Representatives | 12 |
+| Key Account Managers | 3 |
 | Sales channels | 4 |
-| Estimated order lines | Approximately 1 million |
-| Target annual revenue (2025) | EUR 19.49 million |
-| Revenue growth (2024) | 12% |
-| Revenue growth (2025) | 15% |
+| Geographic regions | 13 |
+| Target gross profit margin | 25% |
+| Gross margin tolerance | ±2 percentage points |
+
+### Annual Business Evolution
+
+| Year | Active Customer Target | Net Revenue Target | Revenue Growth |
+|---|---:|---:|---:|
+| 2023 | 1,200 | EUR 15.13 million | — |
+| 2024 | 1,350 | EUR 16.95 million | 12% |
+| 2025 | 1,500 | EUR 19.49 million | 15% |
+
+Customer targets represent year-end active accounts rather than the
+total number of unique customers throughout the simulation period.
+
+The customer population will evolve through acquisition and churn.
 
 ### Sales Channels
 
-| Channel | Customers | Annual Order Frequency | Average SKUs per Order | Average Quantity per SKU | Average Discount | Annual Churn |
+| Channel | 2025 Customer Target | Annual Order Frequency | Avg. SKUs per Order | Avg. Quantity per SKU | Avg. Discount | Annual Churn |
 |---|---:|---:|---:|---:|---:|---:|
 | Pharmacies | 1,300 | 6 | 15 | 3 | 15% | 5% |
 | E-shops | 120 | 18 | 35 | 8 | 25% | 7% |
 | Wholesalers | 50 | 30 | 70 | 12 | 30% | 4% |
 | Retail Chains | 30 | 24 | 50 | 12 | 27% | 5% |
 
-These figures represent simulation targets rather than actual
-company data or validated market statistics.
+### Product Portfolio
 
-The simulation will incorporate:
+The simulated company operates a diversified portfolio of 200
+dietary supplement products across 12 categories.
+
+The pricing strategy distinguishes between standard and premium
+products, with category-specific wholesale price ranges.
+
+| Price Tier | Products | Portfolio Share |
+|---|---:|---:|
+| Standard | 184 | 92% |
+| Premium | 16 | 8% |
+
+Premium products are designed to have higher gross profit margins
+on average, while retaining variability in acquisition costs and
+commercial discounts.
+
+### Product Popularity
+
+The simulation targets an uneven distribution of product revenue.
+
+| Popularity Segment | Products | Portfolio Share | Target Revenue Share |
+|---|---:|---:|---:|
+| Best Sellers | 40 | 20% | 65% |
+| Medium Sellers | 60 | 30% | 25% |
+| Slow Movers | 100 | 50% | 10% |
+
+Product popularity and price tier are treated as separate dimensions.
+
+Revenue concentration targets will be calibrated during synthetic
+transaction generation.
+
+### Geographic Coverage and Sales Organization
+
+The simulated company operates across all 13 administrative
+regions of Greece.
+
+Its commercial organization consists of:
+
+- 12 Area Sales Representatives responsible for pharmacy accounts
+  across assigned geographic territories.
+- 3 Key Account Managers responsible for e-shops, wholesalers,
+  and retail chains.
+
+### Simulation Characteristics
+
+The simulation is designed to incorporate:
 
 - Channel-specific purchasing behavior
 - Customer-level purchasing preferences
-- Product popularity
+- Product popularity and revenue concentration
+- Standard and premium pricing strategies
 - Seasonal demand patterns
 - Commercial discount agreements
 - Customer acquisition and churn
-- Annual business growth
+- Annual revenue growth
+- Historical price and acquisition cost changes
+- Geographic customer distribution
+- Sales territory assignments
 - Random demand fluctuations
+
+All financial and commercial figures represent simulation targets
+rather than actual company data or validated market statistics.
+
+Actual generated results will be evaluated against these targets
+during the data validation and calibration stages.
 
 ## Planned Architecture
 
 ```mermaid
 flowchart TD
-    A[Synthetic Data Generation] --> B[Raw CSV Data]
-    B --> C[Data Quality and ETL]
-    C --> D[PostgreSQL Data Warehouse]
-    D --> E[Exploratory Data Analysis]
-    D --> F[Feature Engineering]
-    F --> G[Customer Segmentation]
-    F --> H[Churn Prediction]
-    F --> I[Sales Forecasting]
-    F --> J[Customer Lifetime Value]
-    D --> K[Power BI Dashboard]
-    G --> K
-    H --> K
-    I --> K
-    J --> K
+    A[Central Configuration] --> B[Synthetic Data Generation]
+    B --> C[Raw CSV Data]
+    C --> D[Data Quality and ETL]
+    D --> E[PostgreSQL Data Warehouse]
+    E --> F[Exploratory Data Analysis]
+    E --> G[Feature Engineering]
+    G --> H[Customer Segmentation]
+    G --> I[Churn Prediction]
+    G --> J[Sales Forecasting]
+    G --> K[Customer Lifetime Value]
+    E --> L[Power BI Dashboard]
+    H --> L
+    I --> L
+    J --> L
+    K --> L
 ```
 
 ## Technology Stack
@@ -116,6 +192,9 @@ pharma-customer-intelligence-platform/
 ├── data/
 │   └── raw/
 │       └── .gitkeep
+├── documentation/
+│   ├── business_rules.md
+│   └── database_schema.md
 ├── src/
 │   ├── __init__.py
 │   └── data_generation/
@@ -126,7 +205,20 @@ pharma-customer-intelligence-platform/
 └── requirements.txt
 ```
 
-The repository structure will expand as new components are implemented.
+The documentation files and additional repository components
+will be introduced as development progresses.
+
+## Documentation
+
+The project separates executable simulation parameters from
+business and technical documentation.
+
+| Resource | Description | Status |
+|---|---|---|
+| [Central Configuration](config/settings.py) | Simulation parameters and business rules | Implemented |
+| [Business Rules](documentation/business_rules.md) | Detailed business assumptions and simulation logic | Implemented |
+| Database Schema | Relational model, data types, keys, and constraints | Planned |
+| Data Dictionary | Detailed dataset field definitions | Planned |
 
 ## Getting Started
 
@@ -166,7 +258,7 @@ python -m pip install -r requirements.txt
 ### 5. Verify the configuration
 
 ```bash
-python -c "from config.settings import N_PRODUCTS, N_CUSTOMERS; print(N_PRODUCTS, N_CUSTOMERS)"
+python -c "from config.settings import N_PRODUCTS, ACTIVE_CUSTOMER_TARGETS; print(N_PRODUCTS, ACTIVE_CUSTOMER_TARGETS[2025])"
 ```
 
 Expected output:
@@ -175,14 +267,32 @@ Expected output:
 200 1500
 ```
 
+### 6. Verify the product portfolio
+
+```bash
+python -c "from config.settings import N_STANDARD_PRODUCTS, N_PREMIUM_PRODUCTS; print(N_STANDARD_PRODUCTS, N_PREMIUM_PRODUCTS)"
+```
+
+Expected output:
+
+```text
+184 16
+```
+
 ## Development Roadmap
 
 - [x] Development environment setup
-- [x] Business requirements and dataset design
+- [x] Initial business requirements and dataset design
 - [x] Initial project architecture
 - [x] Central configuration
-- [ ] Synthetic data generation
-- [ ] Data quality and validation
+- [x] Expanded business simulation configuration
+- [x] Business rules documentation
+- [ ] Relational database schema design and documentation
+- [ ] Synthetic master data generation
+- [ ] Customer acquisition and churn simulation
+- [ ] Synthetic transactional data generation
+- [ ] Financial calibration
+- [ ] Data quality and automated validation
 - [ ] PostgreSQL database and ETL pipeline
 - [ ] Exploratory data analysis
 - [ ] Feature engineering
@@ -198,16 +308,22 @@ Expected output:
 The project uses centralized configuration and controlled random
 seeds to support reproducible synthetic data generation.
 
+Business simulation parameters are maintained in
+[config/settings.py](config/settings.py).
+
 Generated datasets and trained model artifacts are excluded from
 version control. Instructions for reproducing them will be provided
 as the corresponding components are implemented.
 
 ## Data Disclaimer
 
-All datasets generated for this project are synthetic.
+All datasets generated for this project will be synthetic.
 
 No confidential company data, real customer records, or proprietary
 commercial information are used.
+
+The simulation assumptions are not intended to represent verified
+industry benchmarks.
 
 Model performance on synthetic data should not be interpreted as
 evidence of performance in a real production environment.

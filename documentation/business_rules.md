@@ -1,0 +1,658 @@
+
+# Business Rules and Simulation Assumptions
+
+## 1. Purpose
+
+This document defines the business rules, commercial assumptions,
+and simulation targets of the Pharma Customer Intelligence Platform.
+
+The project simulates a B2B dietary supplements distribution
+company operating across Greece between 2023 and 2025.
+
+The company operates as a commercial distributor rather than
+a pharmaceutical or dietary supplements manufacturer.
+
+All assumptions are designed for synthetic data generation
+and do not represent verified industry benchmarks.
+
+The executable configuration is maintained in:
+
+[config/settings.py](../config/settings.py)
+
+---
+
+## 2. Simulation Period
+
+| Parameter | Value |
+|---|---|
+| Start date | 2023-01-01 |
+| End date | 2025-12-31 |
+| Simulation duration | 3 calendar years |
+| Base pricing year | 2023 |
+| Currency | EUR |
+| Random seed | 42 |
+
+Financial amounts exclude VAT.
+
+The simulation must preserve chronological consistency across
+customer acquisition, product availability, orders, pricing,
+and customer churn.
+
+---
+
+## 3. Customer Population
+
+### 3.1 Annual Customer Targets
+
+| Year | Year-End Active Customer Target |
+|---|---:|
+| 2023 | 1,200 |
+| 2024 | 1,350 |
+| 2025 | 1,500 |
+
+These targets represent active customers at the end of each
+calendar year, not the total number of unique customers
+throughout the simulation.
+
+The total number of unique customer records may exceed 1,500
+due to customer acquisition and churn.
+
+### 3.2 Customer Distribution by Channel
+
+| Channel | 2023 | 2024 | 2025 |
+|---|---:|---:|---:|
+| Pharmacies | 1,040 | 1,170 | 1,300 |
+| E-shops | 96 | 108 | 120 |
+| Wholesalers | 40 | 45 | 50 |
+| Retail Chains | 24 | 27 | 30 |
+| Total | 1,200 | 1,350 | 1,500 |
+
+### 3.3 Customer Acquisition
+
+New customers enter the simulation through acquisition events.
+
+Each customer must have an acquisition date.
+
+Customers cannot place orders before their acquisition date.
+
+The number of acquired customers will depend on:
+
+- Annual active customer targets
+- Existing customer population
+- Customer churn
+- Channel-specific growth requirements
+
+The initial customer population and within-year acquisition
+patterns will be defined during generator implementation.
+
+### 3.4 Customer Churn
+
+| Channel | Target Annual Churn Rate |
+|---|---:|
+| Pharmacies | 5% |
+| E-shops | 7% |
+| Wholesalers | 4% |
+| Retail Chains | 5% |
+
+Churn represents the loss of an existing commercial relationship
+within the synthetic business simulation.
+
+Customer churn must not be assigned entirely at random.
+
+The simulation should incorporate customer-level differences
+in purchasing behavior and latent churn risk.
+
+The simulation's internal churn state must be distinguished
+from the analytical churn label used for machine learning.
+
+The analytical definition of churn, observation windows,
+prediction horizons, and censoring rules will be established
+before churn model development.
+
+---
+
+## 4. Sales Channel Behavior
+
+### 4.1 Annual Purchasing Characteristics
+
+| Channel | Avg. Annual Orders | Avg. SKUs per Order | Avg. Units per SKU |
+|---|---:|---:|---:|
+| Pharmacies | 6 | 15 | 3 |
+| E-shops | 18 | 35 | 8 |
+| Wholesalers | 30 | 70 | 12 |
+| Retail Chains | 24 | 50 | 12 |
+
+These values are simulation targets for customers with
+full-year purchasing exposure, rather than fixed requirements
+for every customer.
+
+Customers acquired or lost during a calendar year may have
+shorter purchasing exposure.
+
+### 4.2 Order Assortment Limits
+
+| Channel | Minimum Distinct SKUs | Maximum Distinct SKUs |
+|---|---:|---:|
+| Pharmacies | 1 | 60 |
+| E-shops | 5 | 100 |
+| Wholesalers | 15 | 180 |
+| Retail Chains | 10 | 150 |
+
+Order assortment represents the number of distinct products
+included in an order.
+
+The number of distinct products must not exceed the number
+of products available on the order date.
+
+Product quantities must be positive integers.
+
+### 4.3 Commercial Discounts
+
+| Channel | Minimum | Target Average | Maximum |
+|---|---:|---:|---:|
+| Pharmacies | 10% | 15% | 20% |
+| E-shops | 20% | 25% | 30% |
+| Wholesalers | 25% | 30% | 35% |
+| Retail Chains | 22% | 27% | 32% |
+
+Discounts may vary between customers, products, and transactions
+within the configured channel-specific boundaries.
+
+Discount variability should reflect differences in commercial
+agreements and purchasing behavior.
+
+
+### 4.4 Order Status Distribution
+
+| Status | Target Share |
+|---|---:|
+| Completed | 97% |
+| Cancelled | 2% |
+| Pending | 1% |
+
+Only completed orders contribute to realized revenue
+and realized cost of goods sold.
+
+Pending orders should be concentrated near the end
+of the simulation period.
+
+Cancelled and pending orders retain their order items
+for commercial activity analysis.
+
+### 4.5 Payment Terms
+
+| Channel | Baseline Payment Terms |
+|---|---:|
+| Pharmacies | 90 days |
+| E-shops | 30 days |
+| Wholesalers | 15 days |
+| Retail Chains | 30 days |
+
+Payment terms represent contractual credit periods,
+not actual payment delays.
+
+### 4.6 Payment Methods
+
+Allowed payment methods:
+
+- Bank Transfer
+- Cash on Delivery
+- Cheque
+
+Cash on Delivery requires zero credit days and overrides
+the baseline channel payment terms.
+
+Payment method distributions and customer-level credit
+variability will be defined during order generation.
+
+
+---
+
+## 5. Product Portfolio
+
+### 5.1 Product Categories
+
+| Category | Total Products | Standard | Premium |
+|---|---:|---:|---:|
+| Vitamins | 40 | 38 | 2 |
+| Minerals | 20 | 18 | 2 |
+| Multivitamins | 20 | 18 | 2 |
+| Omega-3 & Fatty Acids | 5 | 4 | 1 |
+| Probiotics & Digestive Health | 12 | 11 | 1 |
+| Herbal Supplements | 25 | 23 | 2 |
+| Immune Support | 15 | 14 | 1 |
+| Joint & Bone Health | 15 | 14 | 1 |
+| Sports Nutrition | 15 | 14 | 1 |
+| Sleep & Stress Support | 10 | 9 | 1 |
+| Beauty & Hair Health | 15 | 14 | 1 |
+| Specialty Supplements | 8 | 7 | 1 |
+| Total | 200 | 184 | 16 |
+
+### 5.2 Product Pricing Strategy
+
+The product portfolio contains two price tiers:
+
+- Standard products: 92% of the portfolio
+- Premium products: 8% of the portfolio
+
+Premium products represent a limited number of higher-value
+products within each category.
+
+Premium status and product popularity are separate attributes.
+
+Premium products are not automatically classified as either
+best sellers or slow movers.
+
+### 5.3 Base-Year Wholesale List Prices
+
+All price ranges refer to 2023 wholesale list prices,
+before commercial discounts and excluding VAT.
+
+| Category | Standard Price Range (EUR) | Premium Price Range (EUR) |
+|---|---:|---:|
+| Vitamins | 3–15 | 25–32 |
+| Minerals | 3–14 | 30–40 |
+| Multivitamins | 5–20 | 30–38 |
+| Omega-3 & Fatty Acids | 6–22 | 40–45 |
+| Probiotics & Digestive Health | 5–18 | 30–40 |
+| Herbal Supplements | 4–17 | 28–35 |
+| Immune Support | 3–16 | 25–30 |
+| Joint & Bone Health | 5–20 | 35–45 |
+| Sports Nutrition | 5–25 | 40–55 |
+| Sleep & Stress Support | 4–16 | 25–32 |
+| Beauty & Hair Health | 5–20 | 30–40 |
+| Specialty Supplements | 6–25 | 40–50 |
+
+Standard product prices should generally be concentrated
+toward lower and middle price levels.
+
+Premium prices should be generated separately.
+
+The exact statistical distributions and their parameters
+will be established during product generator implementation.
+
+The average portfolio list price is an output of the
+simulation rather than a fixed financial target.
+
+---
+
+## 6. Product Popularity
+
+### 6.1 Revenue Concentration Targets
+
+| Segment | Products | Portfolio Share | Target Revenue Share |
+|---|---:|---:|---:|
+| Best Sellers | 40 | 20% | 65% |
+| Medium Sellers | 60 | 30% | 25% |
+| Slow Movers | 100 | 50% | 10% |
+
+Product popularity should influence purchasing behavior.
+
+However, revenue share must not be interpreted directly
+as product selection probability.
+
+Revenue concentration depends on:
+
+- Product selection frequency
+- Product quantities
+- Wholesale list prices
+- Commercial discounts
+- Customer preferences
+- Sales channel characteristics
+
+The popularity distribution must be calibrated against
+generated transaction data.
+
+The feasibility of the target distribution must be evaluated
+against channel-specific assortment requirements.
+
+Internal popularity assignments should not be exposed as
+predictive features unless equivalent information could
+be observed in a real commercial environment.
+
+---
+
+## 7. Financial Targets
+
+### 7.1 Annual Net Revenue
+
+| Year | Target Net Revenue (EUR) | Annual Growth |
+|---|---:|---:|
+| 2023 | 15,134,394.41 | Base year |
+| 2024 | 16,950,521.74 | 12% |
+| 2025 | 19,493,100.00 | 15% |
+
+Revenue targets represent sales after commercial discounts
+and before VAT.
+
+Actual generated revenue will be evaluated during the
+financial calibration stage.
+
+### 7.2 Product Acquisition Costs
+
+Initial acquisition costs are generated as a proportion
+of the base-year wholesale list price.
+
+| Price Tier | Minimum Cost Ratio | Target Mean | Maximum Cost Ratio |
+|---|---:|---:|---:|
+| Standard | 50% | 57% | 65% |
+| Premium | 45% | 52% | 60% |
+
+Premium products are designed to achieve higher gross
+profit margins on average.
+
+Individual product margins may overlap across price tiers.
+
+### 7.3 Gross Profit Margin
+
+The target company-level gross profit margin is 25%.
+
+| Parameter | Value |
+|---|---:|
+| Target gross profit margin | 25% |
+| Lower tolerance boundary | 23% |
+| Upper tolerance boundary | 27% |
+
+The company-level margin must be calculated as:
+
+Gross Profit Margin = Total Gross Profit / Total Net Revenue
+
+It must not be calculated as the arithmetic mean of
+individual transaction margin percentages.
+
+Gross profit represents revenue less the acquisition cost
+of goods sold.
+
+Operating expenses, salaries, logistics expenses, financing
+costs, and taxation are outside the current simulation scope.
+
+### 7.4 Financial Calculations
+
+For each eligible transaction line:
+
+    Gross Sales = Quantity × Unit List Price
+
+    Discount Amount = Gross Sales × Discount Rate
+
+    Net Sales = Gross Sales - Discount Amount
+
+    COGS = Quantity × Unit Cost
+
+    Gross Profit = Net Sales - COGS
+
+    Gross Profit Margin = Gross Profit / Net Sales
+
+Gross profit margin is undefined when net sales equal zero.
+
+Historical transaction prices and costs must be preserved.
+
+Current product prices must not overwrite historical
+transaction values.
+
+Only completed orders are eligible for realized financial
+calculations.
+
+Financial rounding conventions will be defined before
+transactional data generation.
+
+---
+
+## 8. Historical Price and Cost Changes
+
+| Year | Target List Price Growth | Target Acquisition Cost Growth |
+|---|---:|---:|
+| 2023 | Base year | Base year |
+| 2024 | 3% | 4% |
+| 2025 | 2% | 3% |
+
+Annual price and cost changes are cumulative.
+
+Individual products may experience different changes around
+the configured annual targets.
+
+The exact distributions and calibration methodology will
+be established during implementation.
+
+Higher acquisition cost growth may create pressure on
+gross profit margins.
+
+This effect should be evaluated during financial calibration.
+
+---
+
+## 9. Geographic Distribution
+
+The simulated company operates across all 13 administrative
+regions of Greece.
+
+| Region | Target Customer Share |
+|---|---:|
+| Attica | 42% |
+| Central Macedonia | 16% |
+| Thessaly | 6% |
+| Western Greece | 4% |
+| Crete | 5% |
+| Peloponnese | 10% |
+| Eastern Macedonia and Thrace | 4% |
+| Epirus | 2% |
+| Central Greece | 3% |
+| South Aegean | 3% |
+| North Aegean | 1% |
+| Ionian Islands | 2% |
+| Western Macedonia | 2% |
+| Total | 100% |
+
+These percentages represent aggregate customer distribution
+targets.
+
+Channel-specific geographic patterns may differ.
+
+Customer cities and postal codes should be geographically
+consistent with their assigned regions.
+
+---
+
+## 10. Commercial Organization
+
+The company employs 15 sales professionals:
+
+- 12 Area Sales Representatives
+- 3 Key Account Managers
+
+### 10.1 Area Sales Representatives
+
+Area Sales Representatives are responsible for pharmacy accounts.
+
+| Representative | Territory |
+|---|---|
+| SR001 | Attica - Central |
+| SR002 | Attica - North |
+| SR003 | Attica - South |
+| SR004 | Attica - West |
+| SR005 | Attica - East |
+| SR006 | Central Macedonia A |
+| SR007 | Central and Western Macedonia |
+| SR008 | Thessaly and Central Greece |
+| SR009 | Peloponnese |
+| SR010 | Western Greece, Epirus and Ionian Islands |
+| SR011 | Crete and South Aegean |
+| SR012 | Eastern Macedonia, Thrace and North Aegean |
+
+Detailed territory boundaries will be defined during
+customer master data generation.
+
+### 10.2 Key Account Managers
+
+| Representative | Assigned Channel |
+|---|---|
+| SR013 | E-shops |
+| SR014 | Wholesalers |
+| SR015 | Retail Chains |
+
+Key Account Managers are responsible for their assigned
+sales channels regardless of customer region.
+
+Customer assignments must remain consistent with
+commercial role and territory eligibility.
+
+Historical sales representative assignments must be
+preserved at transaction level.
+
+---
+
+## 11. Seasonality
+
+### 11.1 Monthly Demand Factors
+
+| Month | Raw Seasonality Factor |
+|---|---:|
+| January | 1.10 |
+| February | 1.00 |
+| March | 1.05 |
+| April | 0.95 |
+| May | 1.05 |
+| June | 0.95 |
+| July | 1.05 |
+| August | 0.50 |
+| September | 1.20 |
+| October | 1.15 |
+| November | 1.15 |
+| December | 0.90 |
+
+Monthly factors represent relative demand intensity.
+
+The factors are normalized so that their arithmetic
+mean equals 1.0.
+
+This prevents the seasonality configuration from
+systematically increasing or decreasing annual demand
+when monthly exposure is otherwise equal.
+
+Category-specific and channel-specific seasonal patterns
+may be introduced during implementation.
+
+---
+
+## 12. Customer-Level Purchasing Behavior
+
+Customers should exhibit heterogeneous purchasing behavior.
+
+Potential behavioral characteristics include:
+
+- Purchasing frequency
+- Average order size
+- Product category preferences
+- Price sensitivity
+- Premium product affinity
+- Discount sensitivity
+- Purchasing regularity
+- Seasonal purchasing patterns
+- Latent churn risk
+
+The simulation should produce meaningful behavioral
+differences without making customer segments or churn
+outcomes trivially predictable.
+
+Internal simulation parameters must be separated from
+observable commercial data.
+
+---
+
+## 13. Data Quality and Business Constraints
+
+The generated datasets must satisfy structural and
+commercial consistency requirements.
+
+Core requirements include:
+
+- Unique primary keys
+- Valid foreign key relationships
+- Valid customer and product references
+- Positive product quantities
+- Valid discount boundaries
+- Non-negative acquisition costs
+- Positive wholesale list prices
+- Valid transaction dates
+- No orders before customer acquisition
+- No sales before product availability
+- No duplicate products within the same order
+- Consistent sales representative assignments
+- Consistent financial calculations
+- Preservation of historical prices and costs
+
+Financial targets and behavioral averages must be
+evaluated separately from mandatory structural constraints.
+
+A valid dataset may deviate from simulation targets,
+provided those deviations are measured and documented.
+
+---
+
+## 14. Machine Learning and Data Leakage
+
+Predictive models must use information that would have
+been available at the prediction date.
+
+Future transactions must not be included in historical
+customer features.
+
+Churn labels must be derived from a clearly defined
+future observation period.
+
+Internal simulation variables, such as latent churn
+propensity, must not be used directly as model inputs.
+
+Temporal validation should be used where appropriate,
+particularly for churn prediction and sales forecasting.
+
+Customers without sufficient future observation time
+must be handled according to explicit censoring rules.
+
+Model evaluation on synthetic data does not demonstrate
+real-world predictive performance.
+
+---
+
+## 15. Outstanding Implementation Decisions
+
+The following decisions remain open:
+
+| Decision | Planned Implementation Stage |
+|---|---|
+| Initial customer cohort and acquisition timing | Customer generation |
+| Product naming and launch date distributions | Product generation |
+| Statistical price and cost distributions | Product generation |
+| Detailed geographic territory boundaries | Customer generation |
+| Channel-specific geographic distribution | Customer generation |
+| Customer behavioral distributions | Purchasing behavior simulation |
+| Order status timing and payment method distributions | Order generation |
+| Customer-level payment term variability | Order generation |
+| Product selection and quantity distributions | Order item generation |
+| Financial rounding conventions | Transaction generation |
+| Revenue and margin calibration | Financial calibration |
+| Popularity target feasibility | Financial calibration |
+| Analytical churn definition | Churn modeling |
+| Customer Lifetime Value horizon | CLV modeling |
+
+These decisions must be documented as the corresponding
+components are implemented.
+
+---
+
+## 16. Reproducibility and Limitations
+
+The simulation uses centralized configuration and a
+controlled random seed.
+
+Generated results should be reproducible under equivalent
+software versions, configuration, and execution conditions.
+
+All data is synthetic.
+
+The project does not use confidential company information,
+real customer records, or proprietary commercial data.
+
+Simulation targets are not guaranteed outcomes.
+
+Generated data must be validated against both technical
+constraints and business assumptions.

@@ -1,3 +1,4 @@
+
 """Central configuration for the Pharma Customer Intelligence Platform."""
 
 from pathlib import Path
@@ -32,17 +33,49 @@ END_DATE = date(2025, 12, 31)
 # 4. DATASET DIMENSIONS
 # ==================================================
 
-N_CUSTOMERS = 1500
 N_PRODUCTS = 200
 N_SALES_REPS = 15
 N_CHANNELS = 4
 
+N_AREA_SALES_REPS = 12
+N_KEY_ACCOUNT_MANAGERS = 3
+
 
 # ==================================================
-# 5. FINANCIAL TARGETS
+# 5. CUSTOMER EVOLUTION
 # ==================================================
 
-AVG_LIST_PRICE = 10.00
+ACTIVE_CUSTOMER_TARGETS = {
+    2023: 1200,
+    2024: 1350,
+    2025: 1500,
+}
+
+CHANNEL_CUSTOMER_TARGETS = {
+    2023: {
+        "Pharmacies": 1040,
+        "E-shops": 96,
+        "Wholesalers": 40,
+        "Retail Chains": 24,
+    },
+    2024: {
+        "Pharmacies": 1170,
+        "E-shops": 108,
+        "Wholesalers": 45,
+        "Retail Chains": 27,
+    },
+    2025: {
+        "Pharmacies": 1300,
+        "E-shops": 120,
+        "Wholesalers": 50,
+        "Retail Chains": 30,
+    },
+}
+
+
+# ==================================================
+# 6. FINANCIAL TARGETS
+# ==================================================
 
 TARGET_REVENUE_2025 = 19_493_100
 
@@ -51,34 +84,184 @@ ANNUAL_GROWTH = {
     2025: 0.15,
 }
 
+TARGET_REVENUE_2024 = (
+    TARGET_REVENUE_2025 / (1 + ANNUAL_GROWTH[2025])
+)
+
+TARGET_REVENUE_2023 = (
+    TARGET_REVENUE_2024 / (1 + ANNUAL_GROWTH[2024])
+)
+
+ANNUAL_REVENUE_TARGETS = {
+    2023: round(TARGET_REVENUE_2023, 2),
+    2024: round(TARGET_REVENUE_2024, 2),
+    2025: TARGET_REVENUE_2025,
+}
+
+TARGET_GROSS_MARGIN = 0.25
+GROSS_MARGIN_TOLERANCE = 0.02
+
 
 # ==================================================
-# 6. PRODUCT CATEGORIES
+# 7. PRODUCT CATEGORIES
 # ==================================================
 
 PRODUCT_CATEGORIES = {
-    "Vitamins": 32,
-    "Minerals": 25,
-    "Herbal Supplements": 24,
+    "Vitamins": 40,
+    "Minerals": 20,
     "Multivitamins": 20,
-    "Digestive Health & Probiotics": 18,
-    "Amino Acids & Sports Nutrition": 18,
+    "Omega-3 & Fatty Acids": 5,
+    "Probiotics & Digestive Health": 12,
+    "Herbal Supplements": 25,
+    "Immune Support": 15,
     "Joint & Bone Health": 15,
-    "Omega-3 & Essential Fatty Acids": 12,
-    "Immune Support": 10,
-    "Sleep & Stress Management": 10,
-    "Beauty, Hair, Skin & Nails": 8,
-    "Women's Health": 8,
+    "Sports Nutrition": 15,
+    "Sleep & Stress Support": 10,
+    "Beauty & Hair Health": 15,
+    "Specialty Supplements": 8,
 }
 
 
 # ==================================================
-# 7. SALES CHANNEL CONFIGURATION
+# 8. PRODUCT PRICING
+# ==================================================
+
+# Base-year wholesale list prices, excluding VAT.
+# Each tuple represents (minimum_price, maximum_price).
+
+PRODUCT_PRICE_CONFIG = {
+    "Vitamins": {
+        "standard_range": (3.00, 15.00),
+        "premium_range": (25.00, 32.00),
+        "premium_count": 2,
+    },
+    "Minerals": {
+        "standard_range": (3.00, 14.00),
+        "premium_range": (30.00, 40.00),
+        "premium_count": 2,
+    },
+    "Multivitamins": {
+        "standard_range": (5.00, 20.00),
+        "premium_range": (30.00, 38.00),
+        "premium_count": 2,
+    },
+    "Omega-3 & Fatty Acids": {
+        "standard_range": (6.00, 22.00),
+        "premium_range": (40.00, 45.00),
+        "premium_count": 1,
+    },
+    "Probiotics & Digestive Health": {
+        "standard_range": (5.00, 18.00),
+        "premium_range": (30.00, 40.00),
+        "premium_count": 1,
+    },
+    "Herbal Supplements": {
+        "standard_range": (4.00, 17.00),
+        "premium_range": (28.00, 35.00),
+        "premium_count": 2,
+    },
+    "Immune Support": {
+        "standard_range": (3.00, 16.00),
+        "premium_range": (25.00, 30.00),
+        "premium_count": 1,
+    },
+    "Joint & Bone Health": {
+        "standard_range": (5.00, 20.00),
+        "premium_range": (35.00, 45.00),
+        "premium_count": 1,
+    },
+    "Sports Nutrition": {
+        "standard_range": (5.00, 25.00),
+        "premium_range": (40.00, 55.00),
+        "premium_count": 1,
+    },
+    "Sleep & Stress Support": {
+        "standard_range": (4.00, 16.00),
+        "premium_range": (25.00, 32.00),
+        "premium_count": 1,
+    },
+    "Beauty & Hair Health": {
+        "standard_range": (5.00, 20.00),
+        "premium_range": (30.00, 40.00),
+        "premium_count": 1,
+    },
+    "Specialty Supplements": {
+        "standard_range": (6.00, 25.00),
+        "premium_range": (40.00, 50.00),
+        "premium_count": 1,
+    },
+}
+
+N_PREMIUM_PRODUCTS = sum(
+    config["premium_count"]
+    for config in PRODUCT_PRICE_CONFIG.values()
+)
+
+N_STANDARD_PRODUCTS = N_PRODUCTS - N_PREMIUM_PRODUCTS
+
+
+# ==================================================
+# 9. PRODUCT POPULARITY
+# ==================================================
+
+PRODUCT_POPULARITY_CONFIG = {
+    "Best Sellers": {
+        "product_share": 0.20,
+        "target_revenue_share": 0.65,
+    },
+    "Medium Sellers": {
+        "product_share": 0.30,
+        "target_revenue_share": 0.25,
+    },
+    "Slow Movers": {
+        "product_share": 0.50,
+        "target_revenue_share": 0.10,
+    },
+}
+
+
+# ==================================================
+# 10. PRODUCT COST CONFIGURATION
+# ==================================================
+
+# Initial acquisition cost as a proportion
+# of the wholesale list price.
+
+PRODUCT_COST_CONFIG = {
+    "Standard": {
+        "min_cost_ratio": 0.50,
+        "max_cost_ratio": 0.65,
+        "mean_cost_ratio": 0.57,
+    },
+    "Premium": {
+        "min_cost_ratio": 0.45,
+        "max_cost_ratio": 0.60,
+        "mean_cost_ratio": 0.52,
+    },
+}
+
+
+# ==================================================
+# 11. ANNUAL PRICE AND COST CHANGES
+# ==================================================
+
+ANNUAL_PRICE_GROWTH = {
+    2024: 0.03,
+    2025: 0.02,
+}
+
+ANNUAL_COST_GROWTH = {
+    2024: 0.04,
+    2025: 0.03,
+}
+
+
+# ==================================================
+# 12. SALES CHANNEL CONFIGURATION
 # ==================================================
 
 CHANNEL_CONFIG = {
     "Pharmacies": {
-        "n_customers": 1300,
         "annual_order_frequency": 6,
         "avg_skus_per_order": 15,
         "min_skus_per_order": 1,
@@ -90,7 +273,6 @@ CHANNEL_CONFIG = {
         "annual_churn_rate": 0.05,
     },
     "E-shops": {
-        "n_customers": 120,
         "annual_order_frequency": 18,
         "avg_skus_per_order": 35,
         "min_skus_per_order": 5,
@@ -102,7 +284,6 @@ CHANNEL_CONFIG = {
         "annual_churn_rate": 0.07,
     },
     "Wholesalers": {
-        "n_customers": 50,
         "annual_order_frequency": 30,
         "avg_skus_per_order": 70,
         "min_skus_per_order": 15,
@@ -114,7 +295,6 @@ CHANNEL_CONFIG = {
         "annual_churn_rate": 0.04,
     },
     "Retail Chains": {
-        "n_customers": 30,
         "annual_order_frequency": 24,
         "avg_skus_per_order": 50,
         "min_skus_per_order": 10,
@@ -129,7 +309,106 @@ CHANNEL_CONFIG = {
 
 
 # ==================================================
-# 8. MONTHLY SEASONALITY
+# 13. GEOGRAPHIC DISTRIBUTION
+# ==================================================
+
+REGION_DISTRIBUTION = {
+    "Attica": 0.42,
+    "Central Macedonia": 0.16,
+    "Thessaly": 0.06,
+    "Western Greece": 0.04,
+    "Crete": 0.05,
+    "Peloponnese": 0.10,
+    "Eastern Macedonia and Thrace": 0.04,
+    "Epirus": 0.02,
+    "Central Greece": 0.03,
+    "South Aegean": 0.03,
+    "North Aegean": 0.01,
+    "Ionian Islands": 0.02,
+    "Western Macedonia": 0.02,
+}
+
+
+# ==================================================
+# 14. SALES TERRITORIES
+# ==================================================
+
+AREA_SALES_TERRITORIES = {
+    "SR001": {
+        "territory": "Attica - Central",
+        "regions": ["Attica"],
+    },
+    "SR002": {
+        "territory": "Attica - North",
+        "regions": ["Attica"],
+    },
+    "SR003": {
+        "territory": "Attica - South",
+        "regions": ["Attica"],
+    },
+    "SR004": {
+        "territory": "Attica - West",
+        "regions": ["Attica"],
+    },
+    "SR005": {
+        "territory": "Attica - East",
+        "regions": ["Attica"],
+    },
+    "SR006": {
+        "territory": "Central Macedonia A",
+        "regions": ["Central Macedonia"],
+    },
+    "SR007": {
+        "territory": "Central and Western Macedonia",
+        "regions": [
+            "Central Macedonia",
+            "Western Macedonia",
+        ],
+    },
+    "SR008": {
+        "territory": "Thessaly and Central Greece",
+        "regions": [
+            "Thessaly",
+            "Central Greece",
+        ],
+    },
+    "SR009": {
+        "territory": "Peloponnese",
+        "regions": ["Peloponnese"],
+    },
+    "SR010": {
+        "territory": "Western Greece, Epirus and Ionian Islands",
+        "regions": [
+            "Western Greece",
+            "Epirus",
+            "Ionian Islands",
+        ],
+    },
+    "SR011": {
+        "territory": "Crete and South Aegean",
+        "regions": [
+            "Crete",
+            "South Aegean",
+        ],
+    },
+    "SR012": {
+        "territory": "Eastern Macedonia, Thrace and North Aegean",
+        "regions": [
+            "Eastern Macedonia and Thrace",
+            "North Aegean",
+        ],
+    },
+}
+
+KEY_ACCOUNT_ASSIGNMENTS = {
+    "SR013": "E-shops",
+    "SR014": "Wholesalers",
+    "SR015": "Retail Chains",
+}
+
+
+# ==================================================
+# 15. MONTHLY SEASONALITY
 # ==================================================
 
 MONTHLY_SEASONALITY = {
@@ -155,4 +434,45 @@ SEASONALITY_MEAN = (
 NORMALIZED_MONTHLY_SEASONALITY = {
     month: factor / SEASONALITY_MEAN
     for month, factor in MONTHLY_SEASONALITY.items()
+}
+
+
+
+# ==================================================
+# 16. ORDER STATUS CONFIGURATION
+# ==================================================
+
+ORDER_STATUS_DISTRIBUTION = {
+    "Completed": 0.97,
+    "Cancelled": 0.02,
+    "Pending": 0.01,
+}
+
+REVENUE_ELIGIBLE_STATUSES = ("Completed",)
+
+
+# ==================================================
+# 17. PAYMENT TERMS
+# ==================================================
+
+CHANNEL_PAYMENT_TERMS = {
+    "Pharmacies": 90,
+    "E-shops": 30,
+    "Wholesalers": 15,
+    "Retail Chains": 30,
+}
+
+
+# ==================================================
+# 18. PAYMENT METHODS
+# ==================================================
+
+PAYMENT_METHODS = (
+    "Bank Transfer",
+    "Cash on Delivery",
+    "Cheque",
+)
+
+PAYMENT_TERMS_OVERRIDES = {
+    "Cash on Delivery": 0,
 }
