@@ -1,0 +1,1 @@
+"""Source code for the Pharma Customer Intelligence Platform."""

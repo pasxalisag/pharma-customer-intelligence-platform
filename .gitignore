@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# ==================================================
+# PHARMA CUSTOMER INTELLIGENCE PLATFORM
+# ==================================================
+
+# Generated datasets
+/data/raw/*
+/data/processed/*
+/data/features/*
+
+# Preserve directory structure
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/data/features/.gitkeep
+
+# Trained machine learning models
+/models/*
+!/models/.gitkeep
+!/models/README.md
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Local IDE settings
+.vscode/
+
+# Power BI temporary files
+*.pbix.tmp
+*.pbit.tmp
+*.pbix.lock
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
