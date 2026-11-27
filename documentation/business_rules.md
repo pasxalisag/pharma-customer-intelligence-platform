@@ -109,6 +109,27 @@ The analytical definition of churn, observation windows,
 prediction horizons, and censoring rules will be established
 before churn model development.
 
+### Initial Customer Generation
+
+The simulation starts with 1,100 existing customers:
+
+| Channel | Initial Customers |
+|---|---:|
+| Pharmacies | 953 |
+| E-shops | 88 |
+| Wholesalers | 37 |
+| Retail Chains | 22 |
+| Total | 1,100 |
+
+- Initial acquisition dates range from 2015 to 2022.
+- Customer names are synthetic, unique and transliterated into Latin characters.
+- Regional sampling follows channel-specific geographic weights.
+- Cities are sampled uniformly within each selected region.
+- Pharmacies are assigned to territorial sales representatives.
+- Other channels are assigned to dedicated Key Account Managers.
+- Geographic reference data is illustrative, not an official registry.
+- Exact year-end population targets will be addressed during acquisition and churn simulation.
+
 ---
 
 ## 4. Sales Channel Behavior
@@ -634,17 +655,14 @@ real-world predictive performance.
 
 ---
 
+
 ## 15. Outstanding Implementation Decisions
 
 The following decisions remain open:
 
 | Decision | Planned Implementation Stage |
 |---|---|
-| Initial customer cohort and acquisition timing | Customer generation |
-| Product naming and launch date distributions | Product generation |
-| Statistical price and cost distributions | Product generation |
-| Detailed geographic territory boundaries | Customer generation |
-| Channel-specific geographic distribution | Customer generation |
+| Customer acquisition and churn simulation | Stage 4.7 |
 | Customer behavioral distributions | Purchasing behavior simulation |
 | Order status timing and payment method distributions | Order generation |
 | Customer-level payment term variability | Order generation |
@@ -654,9 +672,6 @@ The following decisions remain open:
 | Popularity target feasibility | Financial calibration |
 | Analytical churn definition | Churn modeling |
 | Customer Lifetime Value horizon | CLV modeling |
-
-These decisions must be documented as the corresponding
-components are implemented.
 
 ---
 

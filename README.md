@@ -188,6 +188,7 @@ flowchart TD
 pharma-customer-intelligence-platform/
 ├── config/
 │   ├── __init__.py
+│   ├── geographic_catalog.py
 │   ├── product_catalog.py
 │   └── settings.py
 ├── data/
@@ -200,7 +201,9 @@ pharma-customer-intelligence-platform/
 │   ├── __init__.py
 │   ├── data_generation/
 │   │   ├── __init__.py
+│   │   ├── customer_names.py
 │   │   ├── generate_channels.py
+│   │   ├── generate_customers.py
 │   │   ├── generate_products.py
 │   │   └── generate_sales_reps.py
 │   └── utils/
@@ -301,7 +304,7 @@ and export.
 | Channels | [generate_channels.py](src/data_generation/generate_channels.py) | Implemented |
 | Sales Representatives | [generate_sales_reps.py](src/data_generation/generate_sales_reps.py) | Implemented |
 | Products | [generate_products.py](src/data_generation/generate_products.py) | Implemented |
-| Customers | - | Planned |
+| Customers | [generate_customers.py](src/data_generation/generate_customers.py) | Initial population implemented |
 | Orders | - | Planned |
 | Order Items | - | Planned |
 
@@ -369,6 +372,23 @@ Output: `data/raw/products.csv`
 - Product launch dates between 2015 and 2022.
 - Schema, financial and business rule validation.
 
+### Generate Customers
+
+```bash
+python -m src.data_generation.generate_customers
+```
+
+Output: `data/raw/customers.csv`
+
+- 1,100 initial customers across four sales channels.
+- Coverage of all 13 Greek administrative regions.
+- Channel-specific geographic distributions.
+- Unique synthetic business names.
+- Sales representative assignments.
+- Historical acquisition dates between 2015 and 2022.
+- Schema and business rule validation.
+- Customer acquisition and churn simulation planned.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -382,6 +402,7 @@ Output: `data/raw/products.csv`
 - [x] Sales channels generator
 - [x] Sales representatives generator
 - [x] Products generator
+- [x] Initial customer population generator
 - [ ] Customers generator
 - [ ] Customer acquisition and churn simulation
 - [ ] Synthetic transactional data generation

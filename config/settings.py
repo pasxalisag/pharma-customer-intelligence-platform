@@ -518,3 +518,21 @@ PRODUCT_COST_BETA_CONCENTRATION = 10.0
 
 PRODUCT_SKU_PREFIX = "SKU"
 PRODUCT_SKU_DIGITS = 4
+
+# ============================================================
+# 22. Customer Generation Configuration
+# ============================================================
+
+INITIAL_CUSTOMER_COUNT = 1100
+
+INITIAL_CHANNEL_CUSTOMER_COUNTS = {
+    "Pharmacies": 953,
+    "E-shops": 88,
+    "Wholesalers": 37,
+    "Retail Chains": 22,
+}
+
+INITIAL_CUSTOMER_ACQUISITION_DATE_MIN = date(2015, 1, 1)
+INITIAL_CUSTOMER_ACQUISITION_DATE_MAX = date(2022, 12, 31)
+
+CUSTOMER_NAME_TRANSLITERATION_ENABLED = True
