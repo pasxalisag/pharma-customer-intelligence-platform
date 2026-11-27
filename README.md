@@ -199,14 +199,15 @@ pharma-customer-intelligence-platform/
 │   ├── __init__.py
 │   └── data_generation/
 │       └── __init__.py
+│       └── generate_channels.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
 
-The documentation files and additional repository components
-will be introduced as development progresses.
+Additional repository components will be introduced
+as development progresses.
 
 ## Documentation
 
@@ -217,7 +218,7 @@ business and technical documentation.
 |---|---|---|
 | [Central Configuration](config/settings.py) | Simulation parameters and business rules | Implemented |
 | [Business Rules](documentation/business_rules.md) | Detailed business assumptions and simulation logic | Implemented |
-| Database Schema | Relational model, data types, keys, and constraints | Planned |
+| [Database Schema](documentation/database_schema.md) | Relational model, data types, keys, and constraints | Designed |
 | Data Dictionary | Detailed dataset field definitions | Planned |
 
 ## Getting Started
@@ -279,6 +280,58 @@ Expected output:
 184 16
 ```
 
+## Synthetic Data Generation
+
+The synthetic data generation layer is implemented through
+independent, reusable Python modules.
+
+Each generator is responsible for data creation, validation,
+and export.
+
+### Generator Implementation Status
+
+| Dataset | Generator | Status |
+|---|---|---|
+| Channels | [generate_channels.py](src/data_generation/generate_channels.py) | Implemented |
+| Sales Representatives | - | Planned |
+| Products | - | Planned |
+| Customers | - | Planned |
+| Orders | - | Planned |
+| Order Items | - | Planned |
+
+### Generate Sales Channels
+
+From the repository root, with the virtual environment
+activated, run:
+
+```bash
+python -m src.data_generation.generate_channels
+```
+
+Expected output file:
+
+`data/raw/channels.csv`
+
+The generated dataset contains four sales channels
+and two columns:
+
+- channel_id
+- channel_name
+
+The generator validates:
+
+- Expected column names and order
+- Expected number of records
+- Missing values
+- Integer identifiers
+- Primary key uniqueness
+- Channel name uniqueness
+- Channel identifier mapping
+
+Generated datasets are excluded from version control
+and can be reproduced by executing the corresponding
+Python modules.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -287,8 +340,12 @@ Expected output:
 - [x] Central configuration
 - [x] Expanded business simulation configuration
 - [x] Business rules documentation
-- [ ] Relational database schema design and documentation
+- [x] Relational database schema design and documentation
 - [ ] Synthetic master data generation
+- [x] Sales channels generator
+- [ ] Sales representatives generator
+- [ ] Products generator
+- [ ] Customers generator
 - [ ] Customer acquisition and churn simulation
 - [ ] Synthetic transactional data generation
 - [ ] Financial calibration
