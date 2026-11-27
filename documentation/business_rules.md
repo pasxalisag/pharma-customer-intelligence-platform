@@ -274,6 +274,18 @@ will be established during product generator implementation.
 The average portfolio list price is an output of the
 simulation rather than a fixed financial target.
 
+### Product Generation
+
+- Product names are generated from category-specific catalog templates and packaging variants.
+- Standard prices follow a scaled Beta(2, 5) distribution.
+- Premium prices follow a uniform distribution within category-specific ranges.
+- Cost ratios follow a scaled Beta distribution with a concentration parameter of 10.
+- All products were launched between 2015 and 2022.
+- The product portfolio remains active throughout the simulation period.
+- Base-year prices and costs are rounded to two decimal places.
+- Product-specific dosage details are not currently modeled.
+- Revenue and gross margin targets require transaction-level calibration.
+
 ---
 
 ## 6. Product Popularity

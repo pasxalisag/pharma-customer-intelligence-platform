@@ -188,6 +188,7 @@ flowchart TD
 pharma-customer-intelligence-platform/
 ├── config/
 │   ├── __init__.py
+│   ├── product_catalog.py
 │   └── settings.py
 ├── data/
 │   └── raw/
@@ -198,8 +199,9 @@ pharma-customer-intelligence-platform/
 ├── src/
 │   ├── __init__.py
 │   ├── data_generation/
-│   │   └── __init__.py
-│   │   └── generate_channels.py
+│   │   ├── __init__.py
+│   │   ├── generate_channels.py
+│   │   ├── generate_products.py
 │   │   └── generate_sales_reps.py
 │   └── utils/
 │       ├── __init__.py
@@ -298,7 +300,7 @@ and export.
 |---|---|---|
 | Channels | [generate_channels.py](src/data_generation/generate_channels.py) | Implemented |
 | Sales Representatives | [generate_sales_reps.py](src/data_generation/generate_sales_reps.py) | Implemented |
-| Products | - | Planned |
+| Products | [generate_products.py](src/data_generation/generate_products.py) | Implemented |
 | Customers | - | Planned |
 | Orders | - | Planned |
 | Order Items | - | Planned |
@@ -350,6 +352,23 @@ Output: `data/raw/sales_reps.csv`
 - Hiring dates between 2015 and 2022.
 - Schema, integrity and business rule validation.
 
+### Generate Products
+
+```bash
+python -m src.data_generation.generate_products
+```
+
+Output: `data/raw/products.csv`
+
+- 200 products across 12 categories.
+- 184 standard and 16 premium products.
+- Reproducible synthetic product names and packaging.
+- Beta-distributed standard prices.
+- Uniformly distributed premium prices.
+- Tier-specific unit cost distributions.
+- Product launch dates between 2015 and 2022.
+- Schema, financial and business rule validation.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -362,7 +381,7 @@ Output: `data/raw/sales_reps.csv`
 - [ ] Synthetic master data generation
 - [x] Sales channels generator
 - [x] Sales representatives generator
-- [ ] Products generator
+- [x] Products generator
 - [ ] Customers generator
 - [ ] Customer acquisition and churn simulation
 - [ ] Synthetic transactional data generation

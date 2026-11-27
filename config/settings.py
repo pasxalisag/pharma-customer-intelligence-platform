@@ -502,3 +502,19 @@ SALES_REP_IS_ACTIVE = True
 
 SALES_REP_ROLE_AREA = "Area Sales Representative"
 SALES_REP_ROLE_KAM = "Key Account Manager"
+# ============================================================
+# 21. Product Generation Configuration
+# ============================================================
+
+PRODUCT_LAUNCH_DATE_MIN = date(2015, 1, 1)
+PRODUCT_LAUNCH_DATE_MAX = date(2022, 12, 31)
+
+PRODUCT_IS_ACTIVE = True
+
+PRODUCT_PRICE_BETA_ALPHA = 2.0
+PRODUCT_PRICE_BETA_BETA = 5.0
+
+PRODUCT_COST_BETA_CONCENTRATION = 10.0
+
+PRODUCT_SKU_PREFIX = "SKU"
+PRODUCT_SKU_DIGITS = 4
