@@ -476,3 +476,29 @@ PAYMENT_METHODS = (
 PAYMENT_TERMS_OVERRIDES = {
     "Cash on Delivery": 0,
 }
+
+# ============================================================
+# 19. Synthetic Identity Configuration
+# ============================================================
+
+FAKER_LOCALE = "el_GR"
+
+NAME_TRANSLITERATION_ENABLED = True
+
+
+# ============================================================
+# 20. Sales Representatives Generation Configuration
+# ============================================================
+
+SALES_REP_GENDER_COUNTS = {
+    "Male": 13,
+    "Female": 2,
+}
+
+SALES_REP_HIRE_DATE_MIN = date(2015, 1, 1)
+SALES_REP_HIRE_DATE_MAX = date(2022, 12, 31)
+
+SALES_REP_IS_ACTIVE = True
+
+SALES_REP_ROLE_AREA = "Area Sales Representative"
+SALES_REP_ROLE_KAM = "Key Account Manager"

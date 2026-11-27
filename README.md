@@ -197,9 +197,13 @@ pharma-customer-intelligence-platform/
 │   └── database_schema.md
 ├── src/
 │   ├── __init__.py
-│   └── data_generation/
-│       └── __init__.py
-│       └── generate_channels.py
+│   ├── data_generation/
+│   │   └── __init__.py
+│   │   └── generate_channels.py
+│   │   └── generate_sales_reps.py
+│   └── utils/
+│       ├── __init__.py
+│       └── text_utils.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -293,7 +297,7 @@ and export.
 | Dataset | Generator | Status |
 |---|---|---|
 | Channels | [generate_channels.py](src/data_generation/generate_channels.py) | Implemented |
-| Sales Representatives | - | Planned |
+| Sales Representatives | [generate_sales_reps.py](src/data_generation/generate_sales_reps.py) | Implemented |
 | Products | - | Planned |
 | Customers | - | Planned |
 | Orders | - | Planned |
@@ -332,6 +336,20 @@ Generated datasets are excluded from version control
 and can be reproduced by executing the corresponding
 Python modules.
 
+### Generate Sales Representatives
+
+```bash
+python -m src.data_generation.generate_sales_reps
+```
+
+Output: `data/raw/sales_reps.csv`
+
+- 15 sales representatives and 8 columns.
+- 12 Area Sales Representatives and 3 Key Account Managers.
+- Reproducible synthetic Greek names in Latin characters.
+- Hiring dates between 2015 and 2022.
+- Schema, integrity and business rule validation.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -343,7 +361,7 @@ Python modules.
 - [x] Relational database schema design and documentation
 - [ ] Synthetic master data generation
 - [x] Sales channels generator
-- [ ] Sales representatives generator
+- [x] Sales representatives generator
 - [ ] Products generator
 - [ ] Customers generator
 - [ ] Customer acquisition and churn simulation

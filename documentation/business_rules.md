@@ -498,6 +498,15 @@ commercial role and territory eligibility.
 Historical sales representative assignments must be
 preserved at transaction level.
 
+### Sales Representative Generation
+
+- 13 male and 2 female synthetic identities.
+- Hiring dates between 2015 and 2022.
+- Stable workforce throughout the simulation period.
+- Greek names generated using Faker and transliterated using Unidecode.
+- Gender is not stored in the dataset or used to determine sales performance.
+- Hiring dates follow a discrete uniform distribution.
+
 ---
 
 ## 11. Seasonality
