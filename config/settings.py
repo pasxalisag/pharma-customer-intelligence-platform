@@ -536,3 +536,69 @@ INITIAL_CUSTOMER_ACQUISITION_DATE_MIN = date(2015, 1, 1)
 INITIAL_CUSTOMER_ACQUISITION_DATE_MAX = date(2022, 12, 31)
 
 CUSTOMER_NAME_TRANSLITERATION_ENABLED = True
+
+# ============================================================
+# 23. Customer Behavioral Configuration
+# ============================================================
+
+CUSTOMER_BEHAVIOR_CONFIG = {
+    "order_frequency_factor": {
+        "distribution": "lognormal",
+        "sigma": 0.35,
+        "min": 0.30,
+        "max": 2.50,
+    },
+    "basket_size_factor": {
+        "distribution": "lognormal",
+        "sigma": 0.30,
+        "min": 0.40,
+        "max": 2.00,
+    },
+    "quantity_factor": {
+        "distribution": "lognormal",
+        "sigma": 0.40,
+        "min": 0.30,
+        "max": 3.00,
+    },
+    "price_sensitivity": {
+        "distribution": "beta",
+        "alpha": 3.0,
+        "beta": 2.0,
+    },
+    "discount_sensitivity": {
+        "distribution": "beta",
+        "alpha": 3.0,
+        "beta": 2.0,
+    },
+    "premium_affinity": {
+        "distribution": "beta",
+        "alpha": 2.0,
+        "beta": 5.0,
+    },
+    "seasonality_sensitivity": {
+        "distribution": "beta",
+        "alpha": 2.0,
+        "beta": 2.0,
+    },
+    "loyalty_score": {
+        "distribution": "beta",
+        "alpha": 5.0,
+        "beta": 2.0,
+    },
+    "churn_propensity": {
+        "distribution": "beta",
+        "alpha": 2.0,
+        "beta": 8.0,
+    },
+}
+
+CATEGORY_PREFERENCE_CONCENTRATION = 0.8
+
+CUSTOMER_BEHAVIOR_CORRELATIONS = {
+    ("order_frequency_factor", "basket_size_factor"): 0.30,
+    ("basket_size_factor", "quantity_factor"): 0.40,
+    ("price_sensitivity", "discount_sensitivity"): 0.60,
+    ("price_sensitivity", "premium_affinity"): -0.50,
+    ("loyalty_score", "order_frequency_factor"): 0.40,
+    ("loyalty_score", "churn_propensity"): -0.60,
+}

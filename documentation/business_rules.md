@@ -575,28 +575,74 @@ may be introduced during implementation.
 
 ---
 
-## 12. Customer-Level Purchasing Behavior
+## 12. Customer Behavioral Simulation
 
-Customers should exhibit heterogeneous purchasing behavior.
+### 12.1 Behavioral Approach
 
-Potential behavioral characteristics include:
+Customer behavior is modeled using continuous latent
+variables rather than predefined customer segments.
 
-- Purchasing frequency
-- Average order size
-- Product category preferences
-- Price sensitivity
-- Premium product affinity
-- Discount sensitivity
-- Purchasing regularity
-- Seasonal purchasing patterns
-- Latent churn risk
+### 12.2 Behavioral Variables
 
-The simulation should produce meaningful behavioral
-differences without making customer segments or churn
-outcomes trivially predictable.
+| Variable | Distribution |
+|---|---|
+| Order frequency factor | Lognormal |
+| Basket size factor | Lognormal |
+| Quantity factor | Lognormal |
+| Price sensitivity | Beta |
+| Discount sensitivity | Beta |
+| Premium affinity | Beta |
+| Seasonality sensitivity | Beta |
+| Loyalty score | Beta |
+| Churn propensity | Beta |
+| Category preferences | Dirichlet |
 
-Internal simulation parameters must be separated from
-observable commercial data.
+### 12.3 Behavioral Dependencies
+
+A Gaussian Copula introduces dependencies between
+behavioral variables.
+
+| Variable Pair | Latent Correlation |
+|---|---:|
+| Order frequency - Basket size | 0.30 |
+| Basket size - Quantity | 0.40 |
+| Price sensitivity - Discount sensitivity | 0.60 |
+| Price sensitivity - Premium affinity | -0.50 |
+| Loyalty - Order frequency | 0.40 |
+| Loyalty - Churn propensity | -0.60 |
+
+Observed correlations may differ from latent correlations
+due to distribution transformations and clipping.
+
+### 12.4 Validation
+
+- Unique customer identifiers
+- Customer population consistency
+- Valid numerical ranges
+- No missing or non-finite values
+- Category preferences summing to one
+- Approximate Spearman correlation validation
+- Reproducible generation
+
+### 12.5 Data Leakage Prevention
+
+Latent behavioral variables are used exclusively for
+synthetic data simulation.
+
+They must not be included in analytical datasets or
+machine learning features.
+
+Churn propensity is a relative risk indicator rather
+than a calibrated annual churn probability.
+
+### 12.6 Implementation Status
+
+The initial customer behavior generator is implemented.
+Integration with customer acquisition, churn and
+transaction generation remains pending.
+
+Distribution parameters represent synthetic assumptions
+rather than empirically validated market behavior.
 
 ---
 
@@ -663,7 +709,6 @@ The following decisions remain open:
 | Decision | Planned Implementation Stage |
 |---|---|
 | Customer acquisition and churn simulation | Stage 4.7 |
-| Customer behavioral distributions | Purchasing behavior simulation |
 | Order status timing and payment method distributions | Order generation |
 | Customer-level payment term variability | Order generation |
 | Product selection and quantity distributions | Order item generation |

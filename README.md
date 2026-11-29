@@ -172,6 +172,7 @@ flowchart TD
 - pandas
 - Faker
 - Git and GitHub
+- SciPy
 
 ### Planned
 
@@ -203,6 +204,7 @@ pharma-customer-intelligence-platform/
 │   │   ├── __init__.py
 │   │   ├── customer_names.py
 │   │   ├── generate_channels.py
+│   │   ├── generate_customer_behavior.py
 │   │   ├── generate_customers.py
 │   │   ├── generate_products.py
 │   │   └── generate_sales_reps.py
@@ -305,6 +307,7 @@ and export.
 | Sales Representatives | [generate_sales_reps.py](src/data_generation/generate_sales_reps.py) | Implemented |
 | Products | [generate_products.py](src/data_generation/generate_products.py) | Implemented |
 | Customers | [generate_customers.py](src/data_generation/generate_customers.py) | Initial population implemented |
+| Customer Behavior | [Generator](src/data_generation/generate_customer_behavior.py) | Implemented |
 | Orders | - | Planned |
 | Order Items | - | Planned |
 
@@ -389,6 +392,26 @@ Output: `data/raw/customers.csv`
 - Schema and business rule validation.
 - Customer acquisition and churn simulation planned.
 
+### Generate Customer Behavior
+
+Run:
+
+```bash
+python -m src.data_generation.generate_customer_behavior
+```
+
+Output: `data/raw/customer_behavior.csv`
+
+- 1,100 initial customer profiles
+- 9 continuous behavioral variables
+- 12 product category preferences
+- Gaussian Copula for correlated behavior
+- Lognormal, Beta and Dirichlet distributions
+- Reproducible generation and automated validation
+
+Behavioral profiles are internal simulation data and are
+excluded from analytical datasets and ML training features.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -403,6 +426,7 @@ Output: `data/raw/customers.csv`
 - [x] Sales representatives generator
 - [x] Products generator
 - [x] Initial customer population generator
+- [x] Customer purchasing behavior generator
 - [ ] Customers generator
 - [ ] Customer acquisition and churn simulation
 - [ ] Synthetic transactional data generation
