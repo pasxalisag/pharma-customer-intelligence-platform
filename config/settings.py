@@ -312,21 +312,6 @@ CHANNEL_CONFIG = {
 # 13. GEOGRAPHIC DISTRIBUTION
 # ==================================================
 
-REGION_DISTRIBUTION = {
-    "Attica": 0.42,
-    "Central Macedonia": 0.16,
-    "Thessaly": 0.06,
-    "Western Greece": 0.04,
-    "Crete": 0.05,
-    "Peloponnese": 0.10,
-    "Eastern Macedonia and Thrace": 0.04,
-    "Epirus": 0.02,
-    "Central Greece": 0.03,
-    "South Aegean": 0.03,
-    "North Aegean": 0.01,
-    "Ionian Islands": 0.02,
-    "Western Macedonia": 0.02,
-}
 
 
 # ==================================================
@@ -602,3 +587,21 @@ CUSTOMER_BEHAVIOR_CORRELATIONS = {
     ("loyalty_score", "order_frequency_factor"): 0.40,
     ("loyalty_score", "churn_propensity"): -0.60,
 }
+
+# ============================================================
+# 24. Customer Acquisition and Churn Configuration
+# ============================================================
+
+CHURN_SELECTION_METHOD = "weighted"
+
+CHURN_PROPENSITY_POWER = 1.5
+
+CHURN_MIN_WEIGHT = 0.01
+
+CHURN_ELIGIBLE_NEW_CUSTOMERS = False
+
+ACQUISITION_DATE_DISTRIBUTION = "uniform"
+
+CHURN_DATE_DISTRIBUTION = "uniform"
+
+ENFORCE_FINAL_REGION_CHANNEL_TARGETS = True

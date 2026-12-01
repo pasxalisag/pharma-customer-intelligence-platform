@@ -202,12 +202,17 @@ pharma-customer-intelligence-platform/
 │   ├── __init__.py
 │   ├── data_generation/
 │   │   ├── __init__.py
+│   │   ├── calibrate_geography.py
 │   │   ├── customer_names.py
+│   │   ├── generate_acquisitions.py
 │   │   ├── generate_channels.py
+│   │   ├── generate_churn.py
 │   │   ├── generate_customer_behavior.py
 │   │   ├── generate_customers.py
 │   │   ├── generate_products.py
-│   │   └── generate_sales_reps.py
+│   │   ├── generate_sales_reps.py
+│   │   ├── plan_geography.py
+│   │   └── simulate_customer_lifecycle.py
 │   └── utils/
 │       ├── __init__.py
 │       └── text_utils.py
@@ -308,6 +313,9 @@ and export.
 | Products | [generate_products.py](src/data_generation/generate_products.py) | Implemented |
 | Customers | [generate_customers.py](src/data_generation/generate_customers.py) | Initial population implemented |
 | Customer Behavior | [Generator](src/data_generation/generate_customer_behavior.py) | Implemented |
+| Customer Lifecycle | [Simulator](src/data_generation/simulate_customer_lifecycle.py) | Implemented |
+| Geographic Planning | [Planner](src/data_generation/plan_geography.py) | Implemented |
+| Geographic Calibration | [Validator](src/data_generation/calibrate_geography.py) | Implemented |
 | Orders | - | Planned |
 | Order Items | - | Planned |
 
@@ -412,6 +420,57 @@ Output: `data/raw/customer_behavior.csv`
 Behavioral profiles are internal simulation data and are
 excluded from analytical datasets and ML training features.
 
+
+### Simulate Customer Lifecycle
+
+Run:
+
+```bash
+python -m src.data_generation.simulate_customer_lifecycle
+```
+
+| Year | Opening | Churned | Acquired | Closing |
+|---|---:|---:|---:|---:|
+| 2023 | 1100 | 56 | 156 | 1200 |
+| 2024 | 1200 | 62 | 212 | 1350 |
+| 2025 | 1350 | 70 | 220 | 1500 |
+
+Final simulation results:
+
+- 1,688 unique customers
+- 588 customer acquisitions
+- 188 churned customers
+- 1,500 active customers at year-end 2025
+- Exact geographic targets across 52 region-channel combinations
+- Weighted probabilistic churn
+- Multi-year geographic planning
+- Targeted customer acquisitions
+- No relocation of existing customers
+
+Output files:
+
+| File | Records |
+|---|---:|
+| customers.csv | 1688 |
+| active_customers.csv | 1500 |
+| customer_behavior.csv | 1688 |
+| churn_history.csv | 188 |
+| customer_lifecycle.csv | 1688 |
+| annual_summary.csv | 3 |
+
+Geographic validation:
+
+```bash
+python -m src.data_generation.calibrate_geography
+```
+
+All geographic targets are satisfied with zero deviation
+for the default random seed (42).
+
+Latent behavioral and lifecycle data are internal simulation
+inputs and must not be used directly as ML features.
+
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -427,8 +486,11 @@ excluded from analytical datasets and ML training features.
 - [x] Products generator
 - [x] Initial customer population generator
 - [x] Customer purchasing behavior generator
+- [x] Customer acquisition and churn simulation
+- [x] Customer lifecycle integration
+- [x] Multi-year geographic calibration
+- [x] Lifecycle validation and CSV export
 - [ ] Customers generator
-- [ ] Customer acquisition and churn simulation
 - [ ] Synthetic transactional data generation
 - [ ] Financial calibration
 - [ ] Data quality and automated validation

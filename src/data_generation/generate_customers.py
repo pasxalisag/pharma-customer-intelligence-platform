@@ -51,27 +51,35 @@ def generate_acquisition_date(rng: Random) -> date:
         days=rng.randint(0, days)
     )
 
-
 def generate_customer_location(
     channel: str,
     rng: Random,
+    target_region: str | None = None,
 ) -> tuple[str, str, str, int]:
     """Generate location and assign a sales representative."""
 
-    channel_index = CHANNEL_ORDER.index(channel)
+    if target_region is None:
 
-    regions = list(REGION_CHANNEL_TARGETS_2025)
+        channel_index = CHANNEL_ORDER.index(channel)
 
-    weights = [
-        REGION_CHANNEL_TARGETS_2025[region][channel_index]
-        for region in regions
-    ]
+        regions = list(REGION_CHANNEL_TARGETS_2025)
 
-    region = rng.choices(
-        regions,
-        weights=weights,
-        k=1,
-    )[0]
+        weights = [
+            REGION_CHANNEL_TARGETS_2025[region][channel_index]
+            for region in regions
+        ]
+
+        region = rng.choices(
+            regions,
+            weights=weights,
+            k=1,
+        )[0]
+
+    else:
+        region = target_region
+
+        if region not in GEOGRAPHIC_CATALOG:
+            raise ValueError(f"Unknown region: {region}")
 
     city, postal_code, area_rep_code = rng.choice(
         GEOGRAPHIC_CATALOG[region]
@@ -91,7 +99,6 @@ def generate_customer_location(
 
     return region, city, postal_code, sales_rep_id
 
-
 def generate_customer_record(
     customer_id: int,
     channel: str,
@@ -99,11 +106,16 @@ def generate_customer_record(
     fake: Faker,
     rng: Random,
     used_names: set[str],
+    target_region: str | None = None,
 ) -> dict:
     """Generate an individual customer record."""
 
     region, city, postal_code, sales_rep_id = (
-        generate_customer_location(channel, rng)
+        generate_customer_location(
+            channel,
+            rng,
+            target_region=target_region,
+        )
     )
 
     return {

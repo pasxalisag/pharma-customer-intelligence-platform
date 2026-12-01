@@ -109,6 +109,33 @@ The analytical definition of churn, observation windows,
 prediction horizons, and censoring rules will be established
 before churn model development.
 
+### Customer Lifecycle Simulation
+
+Annual customer churn is calculated independently
+for each sales channel using half-up rounding.
+
+Customers are selected through weighted sampling
+without replacement, based on their latent churn propensity.
+
+The simulation applies the following rules:
+
+- Churn propensity exponent: 1.5
+- Minimum selection weight: 0.01
+- No customer reactivation
+- No churn during the acquisition year
+- Uniform acquisition and churn dates within each year
+- Exact annual customer and channel targets
+
+Acquisitions are calculated as:
+
+Acquisitions = Closing Target - Opening Customers + Churn
+
+New customers receive individual behavioral profiles
+using the existing behavioral generation framework.
+
+The completed simulation contains 1,688 unique customers,
+including 588 acquisitions and 188 churned customers.
+
 ### Initial Customer Generation
 
 The simulation starts with 1,100 existing customers:
@@ -483,6 +510,30 @@ Channel-specific geographic patterns may differ.
 Customer cities and postal codes should be geographically
 consistent with their assigned regions.
 
+### Multi-Year Geographic Calibration
+
+Geographic targets are defined in
+`config/geographic_catalog.py` through
+`REGION_CHANNEL_TARGETS_2025`.
+
+The calibration process includes:
+
+1. Annual geographic target planning.
+2. Linear interpolation and largest remainder allocation.
+3. Geographic feasibility validation.
+4. Constrained weighted churn.
+5. Targeted customer acquisitions.
+6. Annual and final geographic validation.
+
+Existing customer locations remain unchanged.
+
+The final simulation achieves zero deviation across
+all 52 region-channel combinations while preserving
+annual population targets and channel churn counts.
+
+Feasibility is confirmed for random seed 42.
+Alternative seeds may require additional calibration.
+
 ---
 
 ## 10. Commercial Organization
@@ -637,9 +688,10 @@ than a calibrated annual churn probability.
 
 ### 12.6 Implementation Status
 
-The initial customer behavior generator is implemented.
-Integration with customer acquisition, churn and
-transaction generation remains pending.
+The customer behavior generator is implemented and
+integrated with customer acquisition and churn simulation.
+
+Integration with transaction generation remains pending.
 
 Distribution parameters represent synthetic assumptions
 rather than empirically validated market behavior.
@@ -708,7 +760,6 @@ The following decisions remain open:
 
 | Decision | Planned Implementation Stage |
 |---|---|
-| Customer acquisition and churn simulation | Stage 4.7 |
 | Order status timing and payment method distributions | Order generation |
 | Customer-level payment term variability | Order generation |
 | Product selection and quantity distributions | Order item generation |
