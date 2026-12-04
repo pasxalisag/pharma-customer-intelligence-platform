@@ -581,6 +581,26 @@ cost adjustment factors.
 Calibration results are specific to random seed 42.
 Convergence is not guaranteed for alternative seeds.
 
+## Synthetic Data Generation Pipeline
+
+Generate and validate the complete synthetic dataset
+with a single command:
+
+    python -m src.data_generation.generate_all
+
+The pipeline integrates master data generation,
+customer lifecycle simulation, transactional data
+generation, financial validation and CSV export.
+
+### Performance and Reproducibility
+
+- 984,947 order items generated.
+- Execution time: approximately 54 seconds
+  in the tested environment.
+- SHA-256 reproducibility verified across
+  consecutive executions using seed 42.
+- All integrated validation checks passed.
+
 ## Development Roadmap
 
 - [x] Development environment setup
