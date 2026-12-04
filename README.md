@@ -508,6 +508,38 @@ and 7 columns.
 
 Output: `data/raw/orders.csv`
 
+### Order Items Generation
+
+The order items module generates product-level transactions
+using customer-specific purchasing behavior.
+
+Key characteristics:
+
+- Negative Binomial basket size distribution.
+- Weighted product selection without replacement.
+- Customer-specific category and product preferences.
+- Product popularity and repeat purchase behavior.
+- Shifted Negative Binomial quantity distribution.
+- Historical annual prices and costs.
+- Customer-specific discounts using Beta distribution.
+- Referential integrity and business rule validation.
+
+#### Generated Transactional Dataset
+
+| Metric | Value |
+|--------|------:|
+| Orders | 31,908 |
+| Order Items | 917,724 |
+| Total Units | 7,814,001 |
+| Average Basket Size | 28.76 |
+| Duplicate Order-Product Pairs | 0 |
+| Order Coverage | 100% |
+
+Output: `data/raw/order_items.csv`
+
+These figures represent the initial synthetic dataset
+before financial calibration and include all order statuses.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -528,7 +560,7 @@ Output: `data/raw/orders.csv`
 - [x] Multi-year geographic calibration
 - [x] Lifecycle validation and CSV export
 - [x] Customers generator
-- [ ] Synthetic transactional data generation
+- [x] Synthetic transactional data generation
 - [ ] Financial calibration
 - [ ] Data quality and automated validation
 - [ ] PostgreSQL database and ETL pipeline

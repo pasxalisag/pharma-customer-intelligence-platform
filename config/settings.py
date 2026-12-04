@@ -653,3 +653,73 @@ CHANNEL_PAYMENT_METHOD_DISTRIBUTION = {
         "Cheque": 0.05,
     },
 }
+
+# ============================================================
+# Order Items Generation Configuration
+# ============================================================
+
+BASKET_SIZE_DISTRIBUTION = "negative_binomial"
+
+BASKET_SIZE_DISPERSION = {
+    "Pharmacies": 10.0,
+    "E-shops": 15.0,
+    "Wholesalers": 25.0,
+    "Retail Chains": 20.0,
+}
+
+QUANTITY_DISTRIBUTION = "negative_binomial"
+
+QUANTITY_DISPERSION = {
+    "Pharmacies": 5.0,
+    "E-shops": 8.0,
+    "Wholesalers": 12.0,
+    "Retail Chains": 12.0,
+}
+
+MIN_QUANTITY_PER_SKU = 1
+
+PRODUCT_SELECTION_WITH_REPLACEMENT = False
+
+PRODUCT_POPULARITY_WEIGHTS = {
+    "Best Sellers": 8.0,
+    "Medium Sellers": 2.0,
+    "Slow Movers": 0.5,
+}
+
+PRODUCT_PREFERENCE_ENABLED = True
+
+HISTORICAL_PRICING_ENABLED = True
+
+HISTORICAL_COST_ENABLED = True
+
+PRICE_DECIMAL_PLACES = 2
+
+COST_DECIMAL_PLACES = 2
+
+DISCOUNT_DECIMAL_PLACES = 4
+
+PRODUCT_CATEGORY_PREFERENCE_FLOOR = 0.02
+
+PRODUCT_CATEGORY_PREFERENCE_POWER = 0.75
+
+PRODUCT_PREMIUM_AFFINITY_STRENGTH = 1.0
+
+PRODUCT_PRICE_SENSITIVITY_STRENGTH = 0.75
+
+PRODUCT_LOYALTY_STRENGTH = 2.0
+
+ANNUAL_PRICE_GROWTH_STD = 0.02
+
+ANNUAL_COST_GROWTH_STD = 0.015
+
+MIN_ANNUAL_PRICE_GROWTH = -0.05
+
+MAX_ANNUAL_PRICE_GROWTH = 0.10
+
+MIN_ANNUAL_COST_GROWTH = -0.03
+
+MAX_ANNUAL_COST_GROWTH = 0.10
+
+DISCOUNT_BETA_CONCENTRATION = 20.0
+
+DISCOUNT_SENSITIVITY_STRENGTH = 0.6

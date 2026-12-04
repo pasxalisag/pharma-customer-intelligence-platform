@@ -851,8 +851,130 @@ settlement dates are not simulated.
 Financial calibration is performed during subsequent
 order item generation stages.
 
----
+## Order Items Generation Business Rules
 
+### Basket Size
+
+Basket sizes follow a Negative Binomial distribution,
+adjusted by individual customer basket size factors.
+
+| Channel | Mean | Min | Max | Dispersion |
+|---------|-----:|----:|----:|-----------:|
+| Pharmacies | 15 | 1 | 60 | 10 |
+| E-shops | 35 | 5 | 100 | 15 |
+| Wholesalers | 70 | 15 | 180 | 25 |
+| Retail Chains | 50 | 10 | 150 | 20 |
+
+### Product Popularity
+
+| Group | Products | Initial Weight | Revenue Target |
+|-------|---------:|---------------:|---------------:|
+| Best Sellers | 40 | 8.0 | 65% |
+| Medium Sellers | 60 | 2.0 | 25% |
+| Slow Movers | 100 | 0.5 | 10% |
+
+Popularity groups are latent simulation attributes.
+Revenue shares are calibration targets, not guaranteed outcomes.
+
+### Product Selection
+
+Products are selected using weighted sampling
+without replacement.
+
+Selection probabilities incorporate:
+
+- Product popularity.
+- Customer category preferences.
+- Premium affinity.
+- Price sensitivity.
+- Customer loyalty.
+
+Loyalty increases the selection weight of products
+from the previous completed order by a factor
+of 1 + 2 × loyalty score.
+
+Customer product preferences use base-year prices.
+
+### Quantity Generation
+
+Quantities follow a Shifted Negative Binomial distribution.
+
+| Channel | Mean Quantity | Dispersion |
+|---------|--------------:|-----------:|
+| Pharmacies | 3 | 5 |
+| E-shops | 8 | 8 |
+| Wholesalers | 12 | 12 |
+| Retail Chains | 12 | 12 |
+
+Quantities are adjusted by customer-specific quantity factors.
+The minimum quantity is one unit.
+
+### Historical Prices and Costs
+
+| Year | Price Growth | Cost Growth |
+|------|-------------:|------------:|
+| 2024 | 3% | 4% |
+| 2025 | 2% | 3% |
+
+Annual changes are sampled from bounded normal distributions.
+
+Price growth standard deviation: 2 percentage points.
+Cost growth standard deviation: 1.5 percentage points.
+
+Annual price growth bounds: -5% to +10%.
+Annual cost growth bounds: -3% to +10%.
+
+Prices and costs remain constant within each calendar year
+and are stored as historical transaction snapshots.
+
+### Discount Generation
+
+Discounts follow a bounded Beta distribution.
+
+| Channel | Mean | Min | Max |
+|---------|-----:|----:|----:|
+| Pharmacies | 15% | 10% | 20% |
+| E-shops | 25% | 20% | 30% |
+| Wholesalers | 30% | 25% | 35% |
+| Retail Chains | 27% | 22% | 32% |
+
+Discount sensitivity adjusts the expected discount
+within channel-specific limits.
+
+Beta concentration: 20.
+Discount sensitivity strength: 0.6.
+
+### Data Integrity
+
+- Unique order item identifiers.
+- Valid order and product references.
+- Complete order coverage.
+- Unique order-product combinations.
+- Positive integer quantities.
+- Channel-specific basket and discount constraints.
+- Historical price and cost consistency.
+- Reproducible generation.
+
+### Numerical Precision
+
+- Unit list prices: 2 decimal places.
+- Unit costs: 2 decimal places.
+- Discount rates: 4 decimal places.
+
+### Limitations
+
+All distributions and behavioral relationships are synthetic.
+
+Cancelled and pending orders retain their order items,
+but only completed orders contribute to realized revenue.
+
+Latent behavioral and popularity attributes must not
+be used directly as predictive model features.
+
+Revenue, gross margin and product popularity targets
+remain subject to financial calibration.
+
+---
 
 ## 15. Outstanding Implementation Decisions
 
