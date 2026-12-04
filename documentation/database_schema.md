@@ -553,3 +553,47 @@ the database integration stage.
 
 The schema may be refined during synthetic data generation
 and data quality validation.
+
+## Generated Dataset Inventory
+
+### Operational Tables
+
+| File | Records | Columns |
+|---|---:|---:|
+| channels.csv | 4 | 2 |
+| sales_reps.csv | 15 | 8 |
+| products.csv | 200 | 9 |
+| customers.csv | 1,688 | 8 |
+| orders.csv | 34,130 | 7 |
+| order_items.csv | 984,947 | 7 |
+
+### Simulation Support Tables
+
+| File | Records | Columns |
+|---|---:|---:|
+| active_customers.csv | 1,500 | 8 |
+| annual_summary.csv | 3 | 5 |
+| churn_history.csv | 188 | 4 |
+| customer_behavior.csv | 1,688 | 22 |
+| customer_lifecycle.csv | 1,688 | 4 |
+
+### Validation Results
+
+- No duplicate records.
+- No primary key violations.
+- No orphan foreign keys.
+- No unexpected missing values.
+- SHA-256 reproducibility verified.
+
+### Data Usage Restrictions
+
+Operational tables form the core PostgreSQL database.
+
+Simulation support tables are retained for validation
+and simulation purposes.
+
+Latent customer behavior variables must not be used
+as machine learning features.
+
+Future lifecycle information must not be included
+in historical feature calculations.
