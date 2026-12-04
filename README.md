@@ -470,6 +470,43 @@ for the default random seed (42).
 Latent behavioral and lifecycle data are internal simulation
 inputs and must not be used directly as ML features.
 
+### Order Generation
+
+The order generation module simulates customer purchasing
+activity throughout the 2023–2025 period.
+
+Key characteristics:
+
+- Negative Binomial order frequency distribution.
+- Customer-specific purchasing frequency.
+- Active customer exposure adjustment.
+- Customer-specific seasonal purchasing patterns.
+- Acquisition and churn date constraints.
+- Stable customer payment profiles.
+- Reproducible random number generation.
+- Referential integrity and business rule validation.
+
+#### Generated Orders
+
+| Year | Orders |
+|------|-------:|
+| 2023 | 9,548 |
+| 2024 | 10,568 |
+| 2025 | 11,792 |
+| Total | 31,908 |
+
+#### Order Status Distribution
+
+| Status | Orders |
+|--------|-------:|
+| Completed | 30,951 |
+| Cancelled | 638 |
+| Pending | 319 |
+
+The generated orders dataset contains 31,908 records
+and 7 columns.
+
+Output: `data/raw/orders.csv`
 
 ## Development Roadmap
 
@@ -490,7 +527,7 @@ inputs and must not be used directly as ML features.
 - [x] Customer lifecycle integration
 - [x] Multi-year geographic calibration
 - [x] Lifecycle validation and CSV export
-- [ ] Customers generator
+- [x] Customers generator
 - [ ] Synthetic transactional data generation
 - [ ] Financial calibration
 - [ ] Data quality and automated validation

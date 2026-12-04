@@ -751,6 +751,106 @@ must be handled according to explicit censoring rules.
 Model evaluation on synthetic data does not demonstrate
 real-world predictive performance.
 
+## Order Generation Business Rules
+
+### Order Frequency
+
+Annual order counts follow a Negative Binomial distribution.
+
+The expected order count is calculated as:
+
+Expected Orders = Base Channel Frequency × Customer Frequency Factor × Active Year Fraction
+
+| Channel | Annual Frequency | Dispersion |
+|---------|-----------------:|-----------:|
+| Pharmacies | 6 | 8 |
+| E-shops | 18 | 12 |
+| Wholesalers | 30 | 20 |
+| Retail Chains | 24 | 16 |
+
+Zero annual orders and multiple same-day orders are allowed.
+
+### Temporal Constraints and Seasonality
+
+- Orders cannot precede customer acquisition.
+- Orders cannot occur on or after customer churn.
+- Acquisition dates are inclusive.
+- Churn dates are exclusive.
+- Monthly seasonality is adjusted by individual customer sensitivity.
+- Seasonality affects order timing, not annual order counts.
+
+### Order Status
+
+| Status | Target |
+|--------|-------:|
+| Completed | 97% |
+| Cancelled | 2% |
+| Pending | 1% |
+
+Pending orders are restricted to the final 30 days
+of the simulation period.
+
+Only completed orders contribute to realized revenue
+and cost of goods sold.
+
+Order statuses represent the final simulation snapshot,
+not historical status transitions.
+
+### Payment Method Distribution
+
+| Channel | Bank Transfer | Cash on Delivery | Cheque |
+|---------|--------------:|-----------------:|-------:|
+| Pharmacies | 60% | 10% | 30% |
+| E-shops | 85% | 10% | 5% |
+| Wholesalers | 90% | 0% | 10% |
+| Retail Chains | 95% | 0% | 5% |
+
+Payment methods are assigned probabilistically and
+remain constant throughout each customer's lifecycle.
+
+### Payment Terms
+
+| Channel | Credit Days |
+|---------|------------:|
+| Pharmacies | 90 |
+| E-shops | 30 |
+| Wholesalers | 15 |
+| Retail Chains | 30 |
+
+Cash on Delivery overrides standard payment terms
+with zero credit days.
+
+Payment terms represent contractual credit conditions,
+not actual payment settlement dates.
+
+### Validation and Reproducibility
+
+The order generation pipeline validates:
+
+- Schema and primary key integrity.
+- Customer references.
+- Sales representative assignments.
+- Acquisition and churn constraints.
+- Chronological order sequencing.
+- Order status distribution.
+- Pending order eligibility.
+- Payment method compatibility.
+- Payment terms and customer-level consistency.
+
+Independent random streams are used for order frequency,
+order dates, order statuses and payment profiles.
+
+### Limitations
+
+All purchasing and payment distributions are synthetic
+business assumptions.
+
+Historical order status transitions and actual payment
+settlement dates are not simulated.
+
+Financial calibration is performed during subsequent
+order item generation stages.
+
 ---
 
 

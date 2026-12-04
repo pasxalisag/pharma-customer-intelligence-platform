@@ -605,3 +605,51 @@ ACQUISITION_DATE_DISTRIBUTION = "uniform"
 CHURN_DATE_DISTRIBUTION = "uniform"
 
 ENFORCE_FINAL_REGION_CHANNEL_TARGETS = True
+
+
+# ============================================================
+# Order Generation Configuration
+# ============================================================
+
+ORDER_FREQUENCY_DISTRIBUTION = "negative_binomial"
+
+ORDER_FREQUENCY_DISPERSION = {
+    "Pharmacies": 8.0,
+    "E-shops": 12.0,
+    "Wholesalers": 20.0,
+    "Retail Chains": 16.0,
+}
+
+ORDER_EXPOSURE_ADJUSTMENT = True
+
+ORDER_SEASONALITY_ENABLED = True
+
+ORDER_ALLOW_SAME_DAY = True
+
+ORDER_MIN_COUNT = 0
+
+ORDER_PENDING_WINDOW_DAYS = 30
+
+
+CHANNEL_PAYMENT_METHOD_DISTRIBUTION = {
+    "Pharmacies": {
+        "Bank Transfer": 0.60,
+        "Cash on Delivery": 0.10,
+        "Cheque": 0.30,
+    },
+    "E-shops": {
+        "Bank Transfer": 0.85,
+        "Cash on Delivery": 0.10,
+        "Cheque": 0.05,
+    },
+    "Wholesalers": {
+        "Bank Transfer": 0.90,
+        "Cash on Delivery": 0.00,
+        "Cheque": 0.10,
+    },
+    "Retail Chains": {
+        "Bank Transfer": 0.95,
+        "Cash on Delivery": 0.00,
+        "Cheque": 0.05,
+    },
+}
