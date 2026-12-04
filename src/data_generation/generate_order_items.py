@@ -47,10 +47,17 @@ def generate_order_items(
 
     seeds = np.random.SeedSequence(seed).spawn(6)
 
-    basket_rng = np.random.default_rng(seeds[0])
-    selection_rng = np.random.default_rng(seeds[1])
-    quantity_rng = np.random.default_rng(seeds[2])
-    discount_rng = np.random.default_rng(seeds[3])
+    annual_rngs = {
+        year: [
+            np.random.default_rng(s)
+            for s in np.random.SeedSequence(
+                [seed, year, 100]
+            ).spawn(4)
+        ]
+        for year in sorted(
+            pd.to_datetime(orders["order_date"]).dt.year.unique()
+        )
+    }
 
     popularity_seed = int(seeds[4].generate_state(1)[0])
     pricing_seed = int(seeds[5].generate_state(1)[0])
@@ -123,6 +130,13 @@ def generate_order_items(
         behavior = behavior_lookup.loc[customer_id]
 
         year = order.order_date.year
+
+        (
+            basket_rng,
+            selection_rng,
+            quantity_rng,
+            discount_rng,
+        ) = annual_rngs[year]
 
         if customer_id not in probability_cache:
 

@@ -1010,3 +1010,58 @@ Simulation targets are not guaranteed outcomes.
 
 Generated data must be validated against both technical
 constraints and business assumptions.
+
+## Financial Calibration
+
+### Revenue Calibration
+
+Annual revenue is calibrated by adjusting order
+frequency factors through an iterative search algorithm.
+
+- Maximum iterations per year: 30
+- Revenue tolerance: ±0.5%
+- Search range: 0.80–1.50
+- Calibration order: chronological
+
+Final frequency factors:
+
+| Year | Factor |
+|---|---:|
+| 2023 | 1.0262 |
+| 2024 | 1.0675 |
+| 2025 | 1.1090 |
+
+### Gross Margin Calibration
+
+The annual gross margin target is 25%,
+with an acceptable range of 23%–27%.
+
+Final cost adjustment factors:
+
+| Year | Factor |
+|---|---:|
+| 2023 | 0.9779 |
+| 2024 | 0.9703 |
+| 2025 | 0.9621 |
+
+Base-year calibrated costs are stored in the product
+master. Subsequent annual adjustments are normalized
+against the base-year factor to prevent double calibration.
+
+### Financial Constraints
+
+- Only completed orders contribute to realized revenue.
+- Product cost ratios remain within base-year limits.
+- Annual price and cost growth constraints are preserved.
+- Premium products achieve a higher aggregate gross margin.
+- Channel-specific discount boundaries are preserved.
+- Product revenue concentration approximates 65/25/10.
+
+### Reproducibility and Limitations
+
+Calibration is specific to random seed 42.
+Alternative seeds may require recalibration.
+
+The iterative revenue search does not guarantee convergence.
+Synthetic financial targets do not represent actual
+company performance.

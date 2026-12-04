@@ -10,6 +10,7 @@ from config.settings import (
     START_DATE,
     END_DATE,
     RAW_DATA_DIR,
+    ANNUAL_ORDER_FREQUENCY_FACTORS,
     ORDER_STATUS_DISTRIBUTION,
     ORDER_PENDING_WINDOW_DAYS,
     CHANNEL_PAYMENT_TERMS,
@@ -54,13 +55,27 @@ def generate_orders(
     customer_behavior: pd.DataFrame,
     customer_lifecycle: pd.DataFrame,
     seed: int = RANDOM_SEED,
+    frequency_factors: dict | None = None,
 ) -> pd.DataFrame:
     """Generate orders across the simulation period."""
 
+    if frequency_factors is None:
+        frequency_factors = ANNUAL_ORDER_FREQUENCY_FACTORS
+
     seeds = np.random.SeedSequence(seed).spawn(4)
 
-    frequency_rng = np.random.default_rng(seeds[0])
-    dates_rng = np.random.default_rng(seeds[1])
+    frequency_rngs = {
+        year: np.random.default_rng(
+            np.random.SeedSequence([seed, year, 0])
+        )
+        for year in range(START_DATE.year, END_DATE.year + 1)
+    }
+    dates_rngs = {
+        year: np.random.default_rng(
+            np.random.SeedSequence([seed, year, 1])
+        )
+        for year in range(START_DATE.year, END_DATE.year + 1)
+    }
     status_rng = np.random.default_rng(seeds[2])
     payment_seed = int(seeds[3].generate_state(1)[0])
 
@@ -140,9 +155,10 @@ def generate_orders(
 
             order_count = generate_order_count(
                 channel,
-                customer.order_frequency_factor,
+                customer.order_frequency_factor
+                * frequency_factors[year],
                 exposure,
-                frequency_rng,
+                frequency_rngs[year],
             )
 
             dates = generate_order_dates(
@@ -151,7 +167,7 @@ def generate_orders(
                 year,
                 order_count,
                 customer.seasonality_sensitivity,
-                dates_rng,
+                dates_rngs[year],
             )
 
             for order_date in dates:
@@ -183,6 +199,7 @@ def generate_orders(
     orders["order_status"] = generate_order_statuses(
         orders["order_date"].tolist(),
         status_rng,
+        seed=seed,
     )
 
     orders.insert(
@@ -275,14 +292,28 @@ def validate_orders(
         ).any():
             raise ValueError("Duplicate daily customer orders.")
 
-    total = len(orders)
+        total = len(orders)
 
-    for status, probability in ORDER_STATUS_DISTRIBUTION.items():
+        expected_pending = int(
+            total * ORDER_STATUS_DISTRIBUTION["Pending"] + 0.5
+        )
 
-        actual = orders["order_status"].eq(status).sum()
+        expected_cancelled = sum(
+            int(count * ORDER_STATUS_DISTRIBUTION["Cancelled"] + 0.5)
+            for count in dates.dt.year.value_counts()
+        )
 
-        if abs(actual - total * probability) > 1:
-            raise ValueError(f"Invalid status count: {status}")
+        expected_counts = {
+            "Pending": expected_pending,
+            "Cancelled": expected_cancelled,
+            "Completed": total - expected_pending - expected_cancelled,
+        }
+
+        for status, expected in expected_counts.items():
+            actual = orders["order_status"].eq(status).sum()
+
+            if actual != expected:
+                raise ValueError(f"Invalid status count: {status}")
 
     pending = dates[data["order_status"].eq("Pending")]
 

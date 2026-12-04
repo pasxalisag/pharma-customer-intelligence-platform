@@ -8,6 +8,8 @@ from config.settings import (
     RANDOM_SEED,
     START_DATE,
     END_DATE,
+    ANNUAL_COST_CALIBRATION_FACTORS,
+    ANNUAL_PRICE_CALIBRATION_FACTORS,
     ANNUAL_PRICE_GROWTH,
     ANNUAL_COST_GROWTH,
     ANNUAL_PRICE_GROWTH_STD,
@@ -99,11 +101,24 @@ def generate_historical_prices(
                     COST_DECIMAL_PLACES,
                 )
 
+        calibrated_prices = np.round(
+            prices * ANNUAL_PRICE_CALIBRATION_FACTORS[year],
+            PRICE_DECIMAL_PLACES,
+        )
+
+        calibrated_costs = np.round(
+            costs * (
+                ANNUAL_COST_CALIBRATION_FACTORS[year]
+                / ANNUAL_COST_CALIBRATION_FACTORS[START_DATE.year]
+            ),
+            COST_DECIMAL_PLACES,
+        )
+
         snapshots.append(pd.DataFrame({
             "product_id": products["product_id"],
             "year": year,
-            "unit_list_price": prices.copy(),
-            "unit_cost": costs.copy(),
+            "unit_list_price": calibrated_prices.copy(),
+            "unit_cost": calibrated_costs.copy(),
         }))
 
     return pd.concat(

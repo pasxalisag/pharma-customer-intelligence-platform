@@ -540,6 +540,47 @@ Output: `data/raw/order_items.csv`
 These figures represent the initial synthetic dataset
 before financial calibration and include all order statuses.
 
+## Financial Calibration
+
+The synthetic dataset has been calibrated against predefined
+commercial and financial targets.
+
+| Year | Revenue Deviation | Gross Margin |
+|---|---:|---:|
+| 2023 | -0.4161% | 24.9929% |
+| 2024 | -0.3432% | 24.9894% |
+| 2025 | -0.3266% | 24.9902% |
+
+### Calibration Results
+
+- Revenue deviation within ±0.5%.
+- Annual gross margin approximately 25%.
+- Channel-specific discount targets achieved.
+- Product revenue concentration approximately 65/25/10.
+- Premium gross margin: 32.63%.
+- Standard gross margin: 24.19%.
+- No annual price or cost growth violations.
+- Full base-year product cost consistency.
+
+### Dataset Volume
+
+- 1,688 unique customers
+- 200 products
+- 34,130 orders
+- 984,947 order items
+- 8,333,327 units
+
+### Methodology
+
+Revenue calibration uses an iterative search algorithm
+to adjust annual order frequency factors.
+
+Gross margin calibration uses mathematically derived
+cost adjustment factors.
+
+Calibration results are specific to random seed 42.
+Convergence is not guaranteed for alternative seeds.
+
 ## Development Roadmap
 
 - [x] Development environment setup

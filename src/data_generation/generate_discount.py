@@ -6,6 +6,7 @@ import numpy as np
 from config.settings import (
     CHANNEL_CONFIG,
     DISCOUNT_BETA_CONCENTRATION,
+    DISCOUNT_SENSITIVITY_CENTER,
     DISCOUNT_SENSITIVITY_STRENGTH,
     DISCOUNT_DECIMAL_PLACES,
 )
@@ -27,7 +28,7 @@ def calculate_expected_discount(
     average = config["avg_discount"]
 
     adjustment = (
-        (discount_sensitivity - 0.5)
+        (discount_sensitivity - DISCOUNT_SENSITIVITY_CENTER[channel])
         * (maximum - minimum)
         * DISCOUNT_SENSITIVITY_STRENGTH
     )

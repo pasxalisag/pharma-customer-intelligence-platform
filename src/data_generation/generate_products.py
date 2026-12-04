@@ -16,6 +16,7 @@ from config.settings import (
     N_STANDARD_PRODUCTS,
     N_PREMIUM_PRODUCTS,
     N_PRODUCTS,
+    ANNUAL_COST_CALIBRATION_FACTORS,
     PRODUCT_CATEGORIES,
     PRODUCT_PRICE_CONFIG,
     PRODUCT_COST_CONFIG,
@@ -164,6 +165,11 @@ def generate_products(
 
             unit_cost = generate_unit_cost(
                 list_price, price_tier, rng
+            )
+
+            unit_cost = round(
+                unit_cost * ANNUAL_COST_CALIBRATION_FACTORS[START_DATE.year],
+                2,
             )
 
             records.append({

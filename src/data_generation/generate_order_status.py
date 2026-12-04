@@ -6,6 +6,7 @@ from datetime import date
 import numpy as np
 
 from config.settings import (
+    RANDOM_SEED,
     START_DATE,
     END_DATE,
     ORDER_STATUS_DISTRIBUTION,
@@ -16,6 +17,7 @@ from config.settings import (
 def generate_order_statuses(
     order_dates: list[date],
     rng: np.random.Generator,
+    seed: int = RANDOM_SEED,
 ) -> list[str]:
     """Assign order statuses across the simulation period."""
 
@@ -29,10 +31,6 @@ def generate_order_statuses(
         raise ValueError("Invalid order date.")
 
     total = len(order_dates)
-
-    cancelled_count = int(
-        total * ORDER_STATUS_DISTRIBUTION["Cancelled"] + 0.5
-    )
 
     pending_count = int(
         total * ORDER_STATUS_DISTRIBUTION["Pending"] + 0.5
@@ -60,16 +58,32 @@ def generate_order_statuses(
 
     statuses[pending_indices] = "Pending"
 
-    cancelled_eligible = np.flatnonzero(
-        statuses == "Completed"
-    )
+    years = np.array([d.year for d in order_dates])
 
-    cancelled_indices = rng.choice(
-        cancelled_eligible,
-        size=cancelled_count,
-        replace=False,
-    )
+    for year in sorted(set(years)):
 
-    statuses[cancelled_indices] = "Cancelled"
+            annual_rng = np.random.default_rng(
+                np.random.SeedSequence([seed, int(year), 200])
+            )
+
+            annual_count = int((years == year).sum())
+
+            annual_cancelled_count = int(
+                annual_count
+                * ORDER_STATUS_DISTRIBUTION["Cancelled"]
+                + 0.5
+            )
+
+            eligible = np.flatnonzero(
+                (years == year) & (statuses == "Completed")
+            )
+
+            cancelled_indices = annual_rng.choice(
+                eligible,
+                size=annual_cancelled_count,
+                replace=False,
+            )
+
+            statuses[cancelled_indices] = "Cancelled"
 
     return statuses.tolist()
