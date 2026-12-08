@@ -692,6 +692,37 @@ full-refresh loading and automated row count validation.
 
 Total net revenue: €51,393,202.26.
 
+## Exploratory Data Analysis (EDA)
+
+The exploratory analysis consists of four Jupyter
+notebooks and 46 analytical visualizations.
+
+| Notebook | Analysis |
+|---|---|
+| 01_sales_overview | Revenue, growth and profitability |
+| 02_customer_analysis | Customer behavior and concentration |
+| 03_product_analysis | Product performance and ABC classification |
+| 04_temporal_analysis | Trends, seasonality and stationarity |
+
+### Key Findings
+
+- Total net revenue: €51.39 million.
+- 1,639 purchasing customers.
+- 72 products generate approximately 80% of revenue.
+- Premium products achieve a 32.63% gross margin.
+- Wholesalers generate 48.78% of total revenue.
+- Strong revenue trend and annual seasonality.
+
+### Forecasting Limitations
+
+December 2025 is affected by the simulation
+boundary and pending orders.
+
+Forecasting will use 35 monthly observations,
+excluding December 2025.
+
+All findings are based on synthetic data.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -718,7 +749,7 @@ Total net revenue: €51,393,202.26.
 - [x] Final dataset export and validation
 - [x] Data quality and automated validation
 - [x] PostgreSQL database and ETL pipeline
-- [ ] Exploratory data analysis
+- [x] Exploratory data analysis
 - [ ] Feature engineering
 - [ ] Customer segmentation
 - [ ] Customer churn prediction
