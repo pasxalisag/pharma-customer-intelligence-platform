@@ -636,6 +636,62 @@ Generate the synthetic datasets before running the tests.
 All 35 tests passed successfully for the calibrated
 simulation using random seed 42.
 
+## PostgreSQL & ETL Pipeline
+
+The platform uses PostgreSQL 18 with a normalized
+relational database and a dedicated ETL pipeline.
+
+### Database Architecture
+
+- 6 relational tables
+- 6 additional indexes
+- 7 analytical SQL views
+- 1,020,984 database records
+- Dedicated ETL user with restricted permissions
+- Environment-based database credentials
+
+### Database Setup
+
+Install PostgreSQL 18 and ensure that psql is
+available in the system PATH.
+
+For a fresh database installation, run:
+
+```bash
+psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f sql/schema/00_create_database.sql
+
+psql -U postgres -d pharma_customer_intelligence -v ON_ERROR_STOP=1 -f sql/schema/01_create_tables.sql
+
+psql -U postgres -d pharma_customer_intelligence -v ON_ERROR_STOP=1 -f sql/schema/02_create_indexes.sql
+
+psql -U postgres -d pharma_customer_intelligence -v ON_ERROR_STOP=1 -f sql/schema/03_grant_permissions.sql
+```
+
+Execute the SQL files in `sql/views/` in numerical
+order, followed by `04_grant_view_permissions.sql`.
+
+Copy `.env.example` to `.env` and configure
+the database credentials.
+
+### Data Loading
+
+```bash
+python -m src.etl.load_data
+```
+
+The pipeline uses PostgreSQL COPY, transactional
+full-refresh loading and automated row count validation.
+
+### Database Validation
+
+- Row count validation: PASSED
+- Annual revenue validation: PASSED
+- Gross margin validation: PASSED
+- ETL reload test: PASSED
+- Analytical views consistency: PASSED
+
+Total net revenue: €51,393,202.26.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -661,7 +717,7 @@ simulation using random seed 42.
 - [x] Unified data generation pipeline
 - [x] Final dataset export and validation
 - [x] Data quality and automated validation
-- [ ] PostgreSQL database and ETL pipeline
+- [x] PostgreSQL database and ETL pipeline
 - [ ] Exploratory data analysis
 - [ ] Feature engineering
 - [ ] Customer segmentation

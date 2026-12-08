@@ -1,0 +1,5 @@
+GRANT USAGE ON SCHEMA pharma TO pharma_etl;
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA pharma
+TO pharma_etl;
