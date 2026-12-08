@@ -610,6 +610,32 @@ generation, financial validation and CSV export.
   consecutive executions using seed 42.
 - All integrated validation checks passed.
 
+## Data Quality & Automated Testing
+
+The project includes 35 automated tests using pytest,
+covering:
+
+- Dataset inventory and dimensions
+- Missing values and duplicate records
+- Primary and foreign key integrity
+- Order and transaction consistency
+- Pricing, costs and discount validation
+- Customer lifecycle and geographic distribution
+- Annual revenue and gross margin targets
+- Product popularity distribution
+
+### Run Tests
+
+```bash
+python -m src.data_generation.generate_all
+python -m pytest
+```
+
+Generate the synthetic datasets before running the tests.
+
+All 35 tests passed successfully for the calibrated
+simulation using random seed 42.
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -634,7 +660,7 @@ generation, financial validation and CSV export.
 - [x] Financial calibration
 - [x] Unified data generation pipeline
 - [x] Final dataset export and validation
-- [ ] Data quality and automated validation
+- [x] Data quality and automated validation
 - [ ] PostgreSQL database and ETL pipeline
 - [ ] Exploratory data analysis
 - [ ] Feature engineering
