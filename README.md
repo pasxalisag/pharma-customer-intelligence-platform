@@ -723,6 +723,34 @@ excluding December 2025.
 
 All findings are based on synthetic data.
 
+## Feature Engineering
+
+The automated feature engineering pipeline generates
+customer-level monthly snapshots from PostgreSQL data.
+
+- 36,785 customer-snapshot records
+- 94 candidate features across 7 feature groups
+- 25 monthly snapshots
+- 90, 180 and 365-day observation windows
+- Temporal filtering to prevent future transaction leakage
+- Missing value handling
+- Duplicate feature removal
+- Cross-feature consistency validation
+- 46 automated tests, including 11 feature engineering tests
+
+### Generate Features
+
+```bash
+python -m src.features.generate_features
+```
+
+### Output
+
+`data/features/customer_features.csv`
+
+Detailed methodology and limitations are available in
+[Feature Engineering Documentation](documentation/feature_engineering.md).
+
 ## Development Roadmap
 
 - [x] Development environment setup
@@ -750,7 +778,7 @@ All findings are based on synthetic data.
 - [x] Data quality and automated validation
 - [x] PostgreSQL database and ETL pipeline
 - [x] Exploratory data analysis
-- [ ] Feature engineering
+- [x] Feature engineering
 - [ ] Customer segmentation
 - [ ] Customer churn prediction
 - [ ] Sales forecasting
